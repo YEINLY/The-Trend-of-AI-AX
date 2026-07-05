@@ -1,0 +1,8 @@
+# 시크릿 — 절대 커밋 금지
+config.js
+.env
+
+# 로컬 전용
+.claude/
+logs/
+*.zip

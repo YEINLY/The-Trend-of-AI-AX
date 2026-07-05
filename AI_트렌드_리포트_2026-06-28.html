@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 트렌드 리포트 — 2026-06-28</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; background: #F5F7FA; color: #212121; }
+
+/* ── 헤더 ── */
+.report-header {
+  background: #1A237E; color: #fff; padding: 22px 40px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.report-header h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
+.report-header .meta { font-size: 13px; opacity: 0.75; margin-top: 4px; }
+.header-badge {
+  background: rgba(255,255,255,0.15); border-radius: 20px;
+  padding: 6px 16px; font-size: 13px; font-weight: 600;
+}
+
+/* ── 공통 섹션 ── */
+.section { max-width: 760px; margin: 32px auto; padding: 0 20px; }
+.section-title {
+  font-size: 17px; font-weight: 700; color: #1A237E;
+  margin-bottom: 16px; padding-bottom: 8px;
+  border-bottom: 2px solid #1565C0;
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* ── GeekNews ── */
+.gn-item {
+  background: #fff; border-radius: 10px; padding: 16px 20px;
+  margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  border-left: 4px solid #1565C0; position: relative;
+}
+.gn-title { font-size: 14px; font-weight: 700; color: #212121; margin-bottom: 6px; }
+.gn-desc { font-size: 13px; color: #555; line-height: 1.65; }
+.gn-meta { font-size: 11px; color: #9e9e9e; margin-top: 8px; display: flex; gap: 12px; align-items: center; }
+.gn-meta a { color: #1565C0; text-decoration: none; }
+.gn-meta a:hover { text-decoration: underline; }
+.gn-time-badge {
+  background: #E3F2FD; color: #1565C0; border-radius: 10px;
+  padding: 2px 8px; font-size: 10px; font-weight: 600;
+}
+.gn-summary {
+  background: #E8EAF6; border-radius: 8px; padding: 12px 18px;
+  margin-top: 16px; font-size: 13px; color: #1A237E; line-height: 1.6;
+}
+
+/* ── 서비스 테이블 ── */
+.tbl-wrap { overflow-x: auto; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+table { width: 100%; border-collapse: collapse; background: #fff; font-size: 12px; min-width: 600px; }
+th { background: #1A237E; color: #fff; padding: 10px 14px; text-align: left; font-weight: 600; white-space: nowrap; }
+td { padding: 10px 14px; border-bottom: 1px solid #E0E0E0; vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #F5F7FA; }
+.cat-tag {
+  display: inline-block; padding: 2px 8px; border-radius: 10px;
+  font-size: 10px; font-weight: 700; white-space: nowrap;
+}
+.cat-llm { background: #E8EAF6; color: #3949AB; }
+.cat-agent { background: #E3F2FD; color: #0277BD; }
+.cat-infra { background: #E8F5E9; color: #2E7D32; }
+.preview-badge {
+  display: inline-block; margin-left: 4px; padding: 1px 5px;
+  background: #FFF3E0; color: #E65100; border-radius: 6px;
+  font-size: 9px; font-weight: 700;
+}
+
+/* ── 카드뉴스 ── */
+.cardnews-wrap { max-width: 680px; margin: 0 auto; }
+.card {
+  width: 680px; height: 400px; background: #fff;
+  border-radius: 12px; overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  display: none; flex-direction: column;
+}
+.card.active { display: flex; }
+.card-header {
+  background: #1A237E; color: #fff; height: 60px;
+  padding: 0 22px; display: flex; align-items: center;
+  justify-content: space-between; flex-shrink: 0;
+}
+.card-header-title { font-size: 15px; font-weight: 700; }
+.card-header-right { display: flex; align-items: center; gap: 14px; font-size: 12px; opacity: 0.85; }
+.card-num { font-weight: 700; }
+.card-body { flex: 1; padding: 18px 24px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+.card-footer {
+  background: #E3F2FD; height: 40px; padding: 0 22px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 11px; color: #757575; flex-shrink: 0;
+}
+.footer-tags span { margin-right: 8px; color: #1565C0; font-weight: 600; }
+
+/* card 1 */
+.cover-title { text-align: center; font-size: 13px; color: #757575; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+.cover-date { text-align: center; font-size: 28px; font-weight: 800; color: #1A237E; margin-bottom: 18px; }
+.cover-stats { display: flex; justify-content: center; gap: 32px; }
+.c-stat { text-align: center; }
+.c-stat .num { font-size: 36px; font-weight: 800; color: #1565C0; line-height: 1; }
+.c-stat .lbl { font-size: 12px; color: #757575; margin-top: 4px; }
+.cover-divider { width: 60px; height: 3px; background: #1565C0; margin: 16px auto; border-radius: 2px; }
+.cover-highlight { text-align: center; font-size: 13px; color: #555; }
+.cover-highlight strong { color: #1A237E; }
+
+/* card 2 */
+.top3-item { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
+.medal { font-size: 24px; line-height: 1; flex-shrink: 0; margin-top: 2px; }
+.top3-info h3 { font-size: 14px; font-weight: 700; color: #1A237E; }
+.top3-info .meta { font-size: 11px; color: #9e9e9e; margin: 2px 0 4px; }
+.top3-info .desc { font-size: 12px; color: #444; line-height: 1.5; }
+
+/* card 3 */
+.kw-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.kw {
+  padding: 5px 13px; border-radius: 20px; font-size: 12px; font-weight: 700;
+  color: #fff; white-space: nowrap;
+}
+.kw-xl { font-size: 15px; padding: 7px 16px; }
+.kw-lg { font-size: 13px; padding: 6px 14px; }
+.kw-sm { font-size: 10px; padding: 4px 10px; }
+.trend-divider { border: none; border-top: 1px solid #E0E0E0; margin: 12px 0 10px; }
+.trend-row { display: flex; gap: 24px; }
+.trend-up { font-size: 12px; color: #16a34a; }
+.trend-down { font-size: 12px; color: #dc2626; }
+.trend-label { font-weight: 700; margin-right: 6px; }
+
+/* card 4 */
+.news-item { margin-bottom: 13px; padding-bottom: 13px; border-bottom: 1px solid #F0F0F0; }
+.news-item:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.news-pin { font-size: 13px; font-weight: 700; color: #1A237E; margin-bottom: 3px; }
+.news-desc { font-size: 12px; color: #555; line-height: 1.55; }
+.insight-box {
+  background: #E8EAF6; border-radius: 8px; padding: 10px 14px;
+  font-size: 12px; color: #1A237E; line-height: 1.6; margin-top: 8px;
+}
+
+/* card 5 */
+.insight-label { font-size: 13px; font-weight: 700; color: #1A237E; margin-bottom: 8px; border-bottom: 1px solid #E0E0E0; padding-bottom: 5px; }
+.insight-text { font-size: 12px; color: #333; line-height: 1.7; margin-bottom: 14px; }
+.next-label { font-size: 12px; font-weight: 700; color: #1A237E; margin-bottom: 6px; }
+.bullet { font-size: 12px; color: #444; margin-bottom: 5px; }
+.bullet span { color: #1565C0; font-weight: 700; margin-right: 4px; }
+.closing { font-size: 11px; color: #9e9e9e; text-align: right; margin-top: 12px; font-style: italic; }
+
+/* card nav */
+.card-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 16px; }
+.nav-btn {
+  background: #1A237E; color: #fff; border: none;
+  width: 36px; height: 36px; border-radius: 50%;
+  font-size: 16px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.nav-btn:hover { background: #1565C0; }
+.nav-btn:disabled { background: #bdbdbd; cursor: default; }
+.dots { display: flex; gap: 8px; }
+.dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #bdbdbd; cursor: pointer; transition: background 0.2s;
+}
+.dot.active { background: #1A237E; }
+
+/* ── 벤치마크 ── */
+.chart-card {
+  background: #fff; border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 24px;
+  margin-bottom: 32px;
+}
+.tab-nav { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.tab-btn {
+  padding: 7px 18px; border-radius: 20px;
+  border: 2px solid #1A237E; background: #fff;
+  color: #1A237E; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+}
+.tab-btn.active { background: #1A237E; color: #fff; }
+.chart-wrapper { position: relative; height: 380px; }
+.est-note { font-size: 11px; color: #9e9e9e; margin-top: 10px; text-align: right; }
+.legend-custom { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.lc-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #555; }
+.lc-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── 출처 ── */
+.sources { font-size: 12px; color: #9e9e9e; padding: 16px 20px 32px; max-width: 760px; margin: 0 auto; }
+.sources a { color: #1565C0; text-decoration: none; }
+.sources a:hover { text-decoration: underline; }
+
+/* ── 반응형 ── */
+@media (max-width: 720px) {
+  .cardnews-wrap, .card { width: 100%; }
+  .card { height: auto; min-height: 400px; }
+  .report-header { padding: 16px 20px; }
+  .report-header h1 { font-size: 18px; }
+  .header-badge { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── 헤더 ── -->
+<div class="report-header">
+  <div>
+    <h1>📊 AI 트렌드 리포트</h1>
+    <div class="meta">2026-06-28 | 마케팅운영팀 AI 트렌드 분석 스킬</div>
+  </div>
+  <div class="header-badge">🔥 오늘의 AI 동향</div>
+</div>
+
+<!-- ── ① 카드뉴스 ── -->
+<div class="section">
+  <div class="section-title">🗞️ 카드뉴스 (5장)</div>
+  <div class="cardnews-wrap">
+
+    <!-- Card 1: 표지 -->
+    <div class="card active" id="card-1">
+      <div class="card-header">
+        <div class="card-header-title">📅 오늘의 AI 트렌드</div>
+        <div class="card-header-right"><span class="card-num">1 / 5</span><span>AI 트렌드 분석</span></div>
+      </div>
+      <div class="card-body" style="justify-content:center; align-items:center; text-align:center;">
+        <div class="cover-title">Today's AI Trend Report</div>
+        <div class="cover-date">2026년 6월 28일</div>
+        <div class="cover-stats">
+          <div class="c-stat"><div class="num">4</div><div class="lbl">GeekNews 뉴스</div></div>
+          <div class="c-stat"><div class="num">5</div><div class="lbl">신규 AI 서비스</div></div>
+          <div class="c-stat"><div class="num">🥇</div><div class="lbl">GPT-5.6 Sol</div></div>
+        </div>
+        <div class="cover-divider"></div>
+        <div class="cover-highlight">이번 주 핵심: <strong>GPT-5.6 Sol 프리뷰</strong> · <strong>Claude Tag</strong> · <strong>Gemini 3.5 Pro</strong> 임박</div>
+      </div>
+      <div class="card-footer">
+        <div class="footer-tags"><span>#AI트렌드</span><span>#GeekNews</span><span>#인공지능</span></div>
+        <span>마케팅운영팀</span>
+      </div>
+    </div>
+
+    <!-- Card 2: TOP 3 서비스 -->
+    <div class="card" id="card-2">
+      <div class="card-header">
+        <div class="card-header-title">🚀 주목할 AI 서비스 TOP 3</div>
+        <div class="card-header-right"><span class="card-num">2 / 5</span></div>
+      </div>
+      <div class="card-body">
+        <div class="top3-item">
+          <div class="medal">🥇</div>
+          <div class="top3-info">
+            <h3>GPT-5.6 Sol</h3>
+            <div class="meta">OpenAI &nbsp;|&nbsp; LLM/파운데이션 모델</div>
+            <div class="desc">max reasoning + ultra 서브에이전트 모드. Terminal-Bench 2.1 SOTA. 3-tier(Sol/Terra/Luna) 전략으로 비용 효율과 성능 모두 잡음.</div>
+          </div>
+        </div>
+        <div class="top3-item">
+          <div class="medal">🥈</div>
+          <div class="top3-info">
+            <h3>Claude Tag (Slack)</h3>
+            <div class="meta">Anthropic &nbsp;|&nbsp; 에이전트/자동화</div>
+            <div class="desc">채널 전체가 공유하는 AI 팀메이트. Opus 4.8 기반, 수 시간~수일에 걸친 장기 작업 인계·실행. 기존 1인 1봇 패러다임을 탈피.</div>
+          </div>
+        </div>
+        <div class="top3-item">
+          <div class="medal">🥉</div>
+          <div class="top3-info">
+            <h3>Gemini 3.5 Pro (임박)</h3>
+            <div class="meta">Google &nbsp;|&nbsp; LLM/파운데이션 모델</div>
+            <div class="desc">2M 토큰 컨텍스트 + Deep Think 추론. I/O 2026에서 예고, 6월 GA 확률 약 50%. Flash GA로 이미 Gemini 3.1 Pro 코딩 성능 초과.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="footer-tags"><span>#GPT5.6</span><span>#ClaudeTag</span><span>#Gemini3.5</span></div>
+        <span>2 / 5</span>
+      </div>
+    </div>
+
+    <!-- Card 3: 트렌드 키워드 -->
+    <div class="card" id="card-3">
+      <div class="card-header">
+        <div class="card-header-title">🔑 주요 트렌드 키워드</div>
+        <div class="card-header-right"><span class="card-num">3 / 5</span></div>
+      </div>
+      <div class="card-body">
+        <div class="kw-cloud">
+          <span class="kw kw-xl" style="background:#1A237E;">Agentic AI</span>
+          <span class="kw kw-xl" style="background:#1565C0;">멀티에이전트</span>
+          <span class="kw kw-lg" style="background:#0277BD;">Deep Think</span>
+          <span class="kw kw-lg" style="background:#4527A0;">추론 모델</span>
+          <span class="kw kw-lg" style="background:#00695C;">Physical AI</span>
+          <span class="kw kw-lg" style="background:#2E7D32;">코드에이전트</span>
+          <span class="kw kw-sm" style="background:#6A1B9A;">LLM 비용 최적화</span>
+          <span class="kw kw-sm" style="background:#827717;">AI 거버넌스</span>
+          <span class="kw kw-sm" style="background:#BF360C;">AI 기본법</span>
+          <span class="kw kw-sm" style="background:#37474F;">엔터프라이즈 AI</span>
+        </div>
+        <div class="trend-divider"></div>
+        <div class="trend-row">
+          <div class="trend-up">
+            <span class="trend-label">↑ 상승:</span>
+            에이전트 협업 · 추론 모델 · 2M 컨텍스트 · AI 법제화
+          </div>
+          <div class="trend-down">
+            <span class="trend-label">↓ 관심 전환:</span>
+            단순 챗봇 · 단일 모델 비교
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="footer-tags"><span>#AgenticAI</span><span>#추론모델</span><span>#엔터프라이즈AI</span></div>
+        <span>3 / 5</span>
+      </div>
+    </div>
+
+    <!-- Card 4: 국내 AI 동향 -->
+    <div class="card" id="card-4">
+      <div class="card-header">
+        <div class="card-header-title">🇰🇷 국내 AI 동향</div>
+        <div class="card-header-right"><span class="card-num">4 / 5</span></div>
+      </div>
+      <div class="card-body">
+        <div class="news-item">
+          <div class="news-pin">📌 AI 기본법 시행 (2026-01-22)</div>
+          <div class="news-desc">한국, EU에 이어 세계 2번째 포괄적 AI 규제 체계 확립. 투명성·안전성·고영향 AI 특별 책무 의무화. 기업 혼란 최소화 위해 1년 이상 계도기간 운영 중.</div>
+        </div>
+        <div class="news-item">
+          <div class="news-pin">📌 2026 공공 AI 박람회 (KPAIX 2026) 개최 완료</div>
+          <div class="news-desc">2026-06-23~24, 고양 킨텍스. 행정안전부·NIA 주관. 공공 분야 AI 혁신 사례와 정책 방향 집중 논의.</div>
+        </div>
+        <div class="news-item">
+          <div class="news-pin">📌 SKT, B200 블랙웰 GPU 소버린 GPUaaS 출시</div>
+          <div class="news-desc">단일 클러스터 국내 최대 규모 GPU-as-a-Service. AI 인프라 국산화 및 소버린 AI 역량 확보 움직임 가속.</div>
+        </div>
+        <div class="insight-box">
+          💡 국내 AI 기업 동향: 규제 대응(AI 기본법)과 인프라 투자(GPUaaS)가 동시에 진행되며, 공공 AI 수요 급증과 맞물려 엔터프라이즈 AI 시장이 확대되는 구조.
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="footer-tags"><span>#AI기본법</span><span>#공공AI</span><span>#소버린AI</span></div>
+        <span>4 / 5</span>
+      </div>
+    </div>
+
+    <!-- Card 5: 인사이트 & 전망 -->
+    <div class="card" id="card-5">
+      <div class="card-header">
+        <div class="card-header-title">💡 인사이트 &amp; 전망</div>
+        <div class="card-header-right"><span class="card-num">5 / 5</span></div>
+      </div>
+      <div class="card-body">
+        <div class="insight-label">오늘의 핵심 인사이트</div>
+        <div class="insight-text">
+          GPT-5.6 Sol의 "ultra 모드(서브에이전트 병렬 실행)"와 Claude Tag의 "채널 상주 팀메이트"는 같은 방향을 가리킨다 — AI가 단일 대화창을 넘어 <strong>조직의 업무 흐름 자체에 통합</strong>되는 시대. 모델 성능 경쟁은 이제 MMLU 숫자보다 <em>에이전트 협업 능력</em>이 변별력이 되고 있다.
+        </div>
+        <div class="next-label">▸ 다음 주 주목 포인트</div>
+        <div class="bullet"><span>①</span>Gemini 3.5 Pro GA 발표 (6월 말 약 50% 확률)</div>
+        <div class="bullet"><span>②</span>GPT-5.6 Sol 일반 접근 확대 (현재 20개사 제한)</div>
+        <div class="bullet"><span>③</span>AI 기본법 시행령 개정안 과기부 입법예고 일정</div>
+        <div class="closing">Powered by AI 트렌드 분석 스킬 — 마케팅운영팀</div>
+      </div>
+      <div class="card-footer">
+        <div class="footer-tags"><span>#인사이트</span><span>#AgenticAI</span><span>#AI전략</span></div>
+        <span>5 / 5</span>
+      </div>
+    </div>
+
+    <!-- 네비게이션 -->
+    <div class="card-nav">
+      <button class="nav-btn" id="btn-prev" onclick="moveCard(-1)" disabled>◀</button>
+      <div class="dots" id="dots">
+        <div class="dot active" onclick="goCard(0)"></div>
+        <div class="dot" onclick="goCard(1)"></div>
+        <div class="dot" onclick="goCard(2)"></div>
+        <div class="dot" onclick="goCard(3)"></div>
+        <div class="dot" onclick="goCard(4)"></div>
+      </div>
+      <button class="nav-btn" id="btn-next" onclick="moveCard(1)">▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── ② 신규 AI 서비스 ── -->
+<div class="section">
+  <div class="section-title">🚀 신규 AI 서비스 (2026-06-28 기준)</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>서비스명</th><th>개발사</th><th>출시</th><th>카테고리</th><th>주요 특성</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>GPT-5.6</strong> Sol/Terra/Luna <span class="preview-badge">프리뷰</span></td>
+          <td>OpenAI</td>
+          <td>2026-06-26</td>
+          <td><span class="cat-tag cat-llm">LLM</span></td>
+          <td>3-tier 패밀리. Sol: max reasoning + ultra(서브에이전트), Terminal-Bench 2.1 SOTA</td>
+        </tr>
+        <tr>
+          <td><strong>Claude Tag</strong> <span class="preview-badge">베타</span></td>
+          <td>Anthropic</td>
+          <td>2026-06-23</td>
+          <td><span class="cat-tag cat-agent">에이전트</span></td>
+          <td>Slack 채널 상주 팀메이트 AI, Opus 4.8 기반, 멀티플레이어 협업·작업 인계</td>
+        </tr>
+        <tr>
+          <td><strong>Gemini 3.5 Flash</strong></td>
+          <td>Google</td>
+          <td>2026-05-19</td>
+          <td><span class="cat-tag cat-llm">LLM</span></td>
+          <td>I/O 2026 GA, Gemini 앱 기본 모델, 코딩·에이전트 벤치 3.1 Pro 초과</td>
+        </tr>
+        <tr>
+          <td><strong>Gemini 3.5 Pro</strong> <span class="preview-badge">프리뷰</span></td>
+          <td>Google</td>
+          <td>2026-06 (예정)</td>
+          <td><span class="cat-tag cat-llm">LLM</span></td>
+          <td>2M 토큰 컨텍스트, Deep Think 추론, ARC-AGI-2 대응, GA 6월 말 약 50%</td>
+        </tr>
+        <tr>
+          <td><strong>SKT 소버린 GPUaaS</strong></td>
+          <td>SK텔레콤</td>
+          <td>2026-06</td>
+          <td><span class="cat-tag cat-infra">인프라</span></td>
+          <td>단일 클러스터 국내 최대 규모 GPU-as-a-Service. AI 인프라 국산화 및 소버린 AI 역량 확보 움직임 가속.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ── ③ GeekNews 요약 ── -->
+<div class="section">
+  <div class="section-title">📰 GeekNews AI 뉴스 요약</div>
+
+  <div class="gn-item">
+    <div class="gn-title">GPT-5.6 Sol 프리뷰 — OpenAI, 차세대 모델 패밀리 공개</div>
+    <div class="gn-desc">OpenAI가 GPT-5.6 시리즈(Sol · Terra · Luna) 제한 프리뷰를 발표했다. Sol은 최고 사양 플래그십으로 <em>max reasoning</em>과 <em>ultra</em> 모드(서브에이전트 병렬 실행)를 지원하며 Terminal-Bench 2.1에서 SOTA를 달성했다. Terra는 GPT-5.5급 성능을 절반 비용으로, Luna는 고속·대량 처리용으로 각각 포지셔닝.</div>
+    <div class="gn-meta">
+      <span class="gn-time-badge">15시간 전</span>
+      <a href="https://openai.com/index/previewing-gpt-5-6-sol/" target="_blank">openai.com →</a>
+    </div>
+  </div>
+
+  <div class="gn-item">
+    <div class="gn-title">Anthropic, Claude Tag 공개 — Slack 상주형 팀메이트 AI</div>
+    <div class="gn-desc">Claude Opus 4.8 기반 Slack 채널 상주 AI. 기존 1:1 봇과 달리 채널 전체가 공유하는 멀티플레이어 방식으로 작업 위임·인계가 가능하다. 2026-06-23 Enterprise·Team 공개 베타. 기존 Claude Slack 앱은 2026-08-03 종료.</div>
+    <div class="gn-meta">
+      <span class="gn-time-badge">3일 전</span>
+      <a href="https://www.anthropic.com/news/introducing-claude-tag" target="_blank">anthropic.com →</a>
+    </div>
+  </div>
+
+  <div class="gn-item">
+    <div class="gn-title">AI시대, 나의 전문성을 재설계하는 법 [구글 슬라이드, 165P]</div>
+    <div class="gn-desc">데이터오븐 하용호 님의 발표자료. 기업 AI 전환이 거치는 5단계(실험 → 적용 → 확산 → 통합 → 혁신) 프레임을 제시하며, 개인 전문성의 재설계 방향을 구체적으로 논의.</div>
+    <div class="gn-meta">
+      <span class="gn-time-badge">3일 전</span>
+      <a href="https://drive.google.com/file/d/19rY4idXdBoFyqqzu0ImZe45C31ETb7rC/view" target="_blank">슬라이드 보기 →</a>
+    </div>
+  </div>
+
+  <div class="gn-item">
+    <div class="gn-title">Code as Agent Harness — UIUC × Meta × Stanford 102페이지 서베이</div>
+    <div class="gn-desc">"코드는 LLM이 생성하는 결과물이 아니라 에이전트 실행의 근간"이라는 패러다임 전환 논문. 에이전트가 코드를 도구로 삼아 환경과 상호작용하는 방식을 체계적으로 분류.</div>
+    <div class="gn-meta">
+      <span class="gn-time-badge">3일 전</span>
+      <a href="https://code-as-harness.github.io/code-as-harness-webpage/" target="_blank">논문 보기 →</a>
+    </div>
+  </div>
+
+  <div class="gn-summary">
+    📌 총 <strong>4건</strong> &nbsp;|&nbsp; 주요 키워드:
+    <strong>#AgenticAI</strong> · <strong>#GPT-5.6</strong> · <strong>#ClaudeTag</strong> · <strong>#코드에이전트</strong> · <strong>#기업AI전환</strong>
+  </div>
+</div>
+
+<!-- ── ④ 벤치마크 그래프 ── -->
+<div class="section">
+  <div class="section-title">📈 AI 모델 벤치마크 동향 (최근 36개월)</div>
+  <div class="chart-card">
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="switchTab('mmlu',this)">MMLU</button>
+      <button class="tab-btn" onclick="switchTab('humaneval',this)">HumanEval</button>
+      <button class="tab-btn" onclick="switchTab('math',this)">MATH</button>
+      <button class="tab-btn" onclick="switchTab('mtbench',this)">MT-Bench</button>
+    </div>
+    <div class="chart-wrapper">
+      <canvas id="benchChart"></canvas>
+    </div>
+    <div class="est-note">* 표시는 추정치. 공식 발표 자료 기반; 미발표 구간은 점선(--) 처리.</div>
+    <div class="legend-custom" id="legend-custom"></div>
+  </div>
+</div>
+
+<!-- ── 출처 ── -->
+<div class="sources">
+  <strong>출처:</strong>
+  <a href="https://news.hada.io/" target="_blank">GeekNews</a> ·
+  <a href="https://openai.com/index/previewing-gpt-5-6-sol/" target="_blank">OpenAI GPT-5.6 Sol</a> ·
+  <a href="https://www.anthropic.com/news/introducing-claude-tag" target="_blank">Anthropic Claude Tag</a> ·
+  <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/" target="_blank">Google Gemini 3.5</a> ·
+  <a href="https://peekaboolabs.ai/blog/ai-basic-law-guide" target="_blank">AI 기본법 가이드</a> ·
+  <a href="https://aithinkerlab.com/claude-opus-4-6-vs-opus-4-5-benchmarks-pricing-adaptive-thinking/" target="_blank">Claude Opus 4.6 벤치마크</a> ·
+  <a href="https://klu.ai/llm-leaderboard" target="_blank">LLM Leaderboard 2026</a>
+</div>
+
+<script>
+// ────────────────────────────────────────────
+// 카드 네비게이션
+// ────────────────────────────────────────────
+let currentCard = 0;
+const totalCards = 5;
+
+function moveCard(dir) {
+  goCard(currentCard + dir);
+}
+function goCard(idx) {
+  document.getElementById('card-' + (currentCard + 1)).classList.remove('active');
+  document.querySelectorAll('.dot')[currentCard].classList.remove('active');
+  currentCard = Math.max(0, Math.min(totalCards - 1, idx));
+  document.getElementById('card-' + (currentCard + 1)).classList.add('active');
+  document.querySelectorAll('.dot')[currentCard].classList.add('active');
+  document.getElementById('btn-prev').disabled = (currentCard === 0);
+  document.getElementById('btn-next').disabled = (currentCard === totalCards - 1);
+}
+
+// ────────────────────────────────────────────
+// 벤치마크 데이터
+// ────────────────────────────────────────────
+const COLORS = {
+  openai:     '#10A37F',
+  anthropic:  '#D97706',
+  google:     '#1A73E8',
+  oss:        '#7C3AED',
+  korea:      '#DC2626'
+};
+
+const benchData = {
+  mmlu: {
+    yLabel: 'MMLU 점수 (%)', yMin: 55, yMax: 100,
+    datasets: [
+      { label: 'OpenAI 플래그십', color: COLORS.openai,
+        points: [
+          {x:2023.17,y:86.4,note:'GPT-4'},{x:2024.33,y:88.7,note:'GPT-4o'},
+          {x:2024.67,y:92.3,note:'o1'},{x:2025.00,y:93.0,note:'o3*'},
+          {x:2025.33,y:90.5,note:'GPT-4.1*'},{x:2026.42,y:94.0,note:'GPT-5.6 Sol*'}
+        ]
+      },
+      { label: 'Anthropic 플래그십', color: COLORS.anthropic,
+        points: [
+          {x:2024.17,y:86.8,note:'Claude 3 Opus'},{x:2024.42,y:88.7,note:'Claude 3.5 Sonnet'},
+          {x:2025.08,y:90.5,note:'Claude 3.7*'},{x:2025.33,y:91.0,note:'Sonnet 4*'},
+          {x:2026.42,y:92.1,note:'Opus 4.6'}
+        ]
+      },
+      { label: 'Google 플래그십', color: COLORS.google,
+        points: [
+          {x:2023.92,y:71.8,note:'Gemini 1.0 Pro'},{x:2024.08,y:81.9,note:'Gemini 1.5 Pro'},
+          {x:2025.00,y:85.0,note:'Gemini 2.0*'},{x:2025.17,y:89.0,note:'Gemini 2.5 Pro*'},
+          {x:2026.33,y:90.0,note:'Gemini 3.5 Flash*'},{x:2026.42,y:92.0,note:'Gemini 3.5 Pro*'}
+        ]
+      },
+      { label: '오픈소스 Best', color: COLORS.oss,
+        points: [
+          {x:2023.50,y:68.9,note:'Llama 2 70B'},{x:2024.25,y:79.5,note:'Llama 3 70B'},
+          {x:2024.58,y:85.2,note:'Llama 3.1 405B'},{x:2025.00,y:90.8,note:'DeepSeek-R1'},
+          {x:2025.33,y:85.0,note:'Llama 4*'}
+        ]
+      },
+      { label: '국내 AI', color: COLORS.korea,
+        points: [
+          {x:2023.58,y:70.0,note:'HyperCLOVA X*'},{x:2024.58,y:78.0,note:'EXAONE 3.0*'},
+          {x:2024.92,y:82.0,note:'EXAONE 3.5*'}
+        ]
+      }
+    ]
+  },
+  humaneval: {
+    yLabel: 'HumanEval 점수 (%, pass@1)', yMin: 20, yMax: 102,
+    datasets: [
+      { label: 'OpenAI 플래그십', color: COLORS.openai,
+        points: [
+          {x:2023.17,y:67.0,note:'GPT-4'},{x:2024.33,y:90.2,note:'GPT-4o'},
+          {x:2024.67,y:92.4,note:'o1'},{x:2025.00,y:95.0,note:'o3*'},
+          {x:2026.42,y:95.5,note:'GPT-5.6 Sol*'}
+        ]
+      },
+      { label: 'Anthropic 플래그십', color: COLORS.anthropic,
+        points: [
+          {x:2024.17,y:84.9,note:'Claude 3 Opus'},{x:2024.42,y:92.0,note:'Claude 3.5 Sonnet'},
+          {x:2025.33,y:93.0,note:'Sonnet 4*'},{x:2026.33,y:97.6,note:'Sonnet 4.5'},
+          {x:2026.42,y:92.8,note:'Opus 4.6'}
+        ]
+      },
+      { label: 'Google 플래그십', color: COLORS.google,
+        points: [
+          {x:2023.92,y:67.7,note:'Gemini 1.0 Pro'},{x:2024.08,y:71.8,note:'Gemini 1.5 Pro*'},
+          {x:2025.00,y:80.0,note:'Gemini 2.0*'},{x:2025.17,y:87.0,note:'Gemini 2.5 Pro*'},
+          {x:2026.33,y:90.0,note:'Gemini 3.5 Flash*'},{x:2026.42,y:93.0,note:'Gemini 3.5 Pro*'}
+        ]
+      },
+      { label: '오픈소스 Best', color: COLORS.oss,
+        points: [
+          {x:2023.50,y:29.9,note:'Llama 2 70B'},{x:2024.25,y:76.2,note:'Llama 3 70B'},
+          {x:2024.33,y:81.1,note:'DeepSeek-V2'},{x:2024.58,y:89.0,note:'Llama 3.1 405B'},
+          {x:2025.00,y:92.6,note:'DeepSeek-R1'}
+        ]
+      },
+      { label: '국내 AI', color: COLORS.korea,
+        points: [
+          {x:2023.58,y:45.0,note:'HyperCLOVA X*'},{x:2024.58,y:64.0,note:'EXAONE 3.0*'},
+          {x:2024.92,y:72.0,note:'EXAONE 3.5*'}
+        ]
+      }
+    ]
+  },
+  math: {
+    yLabel: 'MATH 점수 (%)', yMin: 0, yMax: 102,
+    datasets: [
+      { label: 'OpenAI 플래그십', color: COLORS.openai,
+        points: [
+          {x:2023.17,y:52.9,note:'GPT-4'},{x:2024.33,y:76.6,note:'GPT-4o'},
+          {x:2024.67,y:94.8,note:'o1'},{x:2025.00,y:97.0,note:'o3*'},
+          {x:2026.42,y:98.0,note:'GPT-5.6 Sol*'}
+        ]
+      },
+      { label: 'Anthropic 플래그십', color: COLORS.anthropic,
+        points: [
+          {x:2024.17,y:60.1,note:'Claude 3 Opus'},{x:2024.42,y:71.1,note:'Claude 3.5 Sonnet'},
+          {x:2025.33,y:82.0,note:'Sonnet 4*'},{x:2026.42,y:87.0,note:'Opus 4.6*'}
+        ]
+      },
+      { label: 'Google 플래그십', color: COLORS.google,
+        points: [
+          {x:2023.92,y:50.6,note:'Gemini 1.0 Pro'},{x:2024.08,y:58.5,note:'Gemini 1.5 Pro'},
+          {x:2025.17,y:86.5,note:'Gemini 2.5 Pro*'},{x:2026.42,y:91.0,note:'Gemini 3.5 Pro*'}
+        ]
+      },
+      { label: '오픈소스 Best', color: COLORS.oss,
+        points: [
+          {x:2023.50,y:13.5,note:'Llama 2 70B'},{x:2024.25,y:50.4,note:'Llama 3 70B'},
+          {x:2024.58,y:73.0,note:'Llama 3.1 405B*'},{x:2025.00,y:97.3,note:'DeepSeek-R1'}
+        ]
+      },
+      { label: '국내 AI', color: COLORS.korea,
+        points: [
+          {x:2023.58,y:28.0,note:'HyperCLOVA X*'},{x:2024.58,y:48.0,note:'EXAONE 3.0*'},
+          {x:2024.92,y:62.0,note:'EXAONE 3.5*'}
+        ]
+      }
+    ]
+  },
+  mtbench: {
+    yLabel: 'MT-Bench 점수 (0~10)', yMin: 4, yMax: 10.2,
+    datasets: [
+      { label: 'OpenAI 플래그십', color: COLORS.openai,
+        points: [
+          {x:2023.17,y:8.96,note:'GPT-4'},{x:2024.33,y:9.0,note:'GPT-4o'},
+          {x:2024.67,y:9.2,note:'o1*'},{x:2025.00,y:9.4,note:'o3*'},
+          {x:2026.42,y:9.7,note:'GPT-5.6 Sol*'}
+        ]
+      },
+      { label: 'Anthropic 플래그십', color: COLORS.anthropic,
+        points: [
+          {x:2024.17,y:9.0,note:'Claude 3 Opus'},{x:2024.42,y:9.1,note:'Claude 3.5 Sonnet'},
+          {x:2025.33,y:9.3,note:'Sonnet 4*'},{x:2026.42,y:9.5,note:'Opus 4.6*'}
+        ]
+      },
+      { label: 'Google 플래그십', color: COLORS.google,
+        points: [
+          {x:2023.92,y:6.3,note:'Gemini 1.0 Pro'},{x:2024.08,y:8.4,note:'Gemini 1.5 Pro*'},
+          {x:2025.17,y:9.0,note:'Gemini 2.5 Pro*'},{x:2026.42,y:9.4,note:'Gemini 3.5 Pro*'}
+        ]
+      },
+      { label: '오픈소스 Best', color: COLORS.oss,
+        points: [
+          {x:2023.50,y:6.27,note:'Llama 2 70B'},{x:2024.25,y:8.7,note:'Llama 3 70B*'},
+          {x:2025.00,y:9.0,note:'DeepSeek-R1*'},{x:2025.33,y:8.8,note:'Llama 4*'}
+        ]
+      },
+      { label: '국내 AI', color: COLORS.korea,
+        points: [
+          {x:2023.58,y:5.5,note:'HyperCLOVA X*'},{x:2024.58,y:7.2,note:'EXAONE 3.0*'},
+          {x:2024.92,y:7.9,note:'EXAONE 3.5*'}
+        ]
+      }
+    ]
+  }
+};
+
+// ────────────────────────────────────────────
+// Chart.js 초기화
+// ────────────────────────────────────────────
+let myChart = null;
+
+function buildDatasets(tabKey) {
+  return benchData[tabKey].datasets.map(ds => ({
+    label: ds.label,
+    data: ds.points.map(p => ({ x: p.x, y: p.y, note: p.note })),
+    borderColor: ds.color,
+    backgroundColor: ds.color + '22',
+    pointBackgroundColor: ds.color,
+    pointRadius: 5,
+    pointHoverRadius: 7,
+    borderWidth: 2.5,
+    tension: 0.35,
+    fill: false,
+    spanGaps: false
+  }));
+}
+
+function buildLegend(tabKey) {
+  const el = document.getElementById('legend-custom');
+  el.innerHTML = benchData[tabKey].datasets.map(ds =>
+    `<div class="lc-item"><div class="lc-dot" style="background:${ds.color}"></div>${ds.label}</div>`
+  ).join('');
+}
+
+function initChart(tabKey) {
+  const ctx = document.getElementById('benchChart').getContext('2d');
+  const bd = benchData[tabKey];
+  if (myChart) myChart.destroy();
+  myChart = new Chart(ctx, {
+    type: 'scatter',
+    data: { datasets: buildDatasets(tabKey) },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      showLine: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => {
+              const d = ctx.raw;
+              const xYear = Math.floor(d.x);
+              const xMonth = Math.round((d.x - xYear) * 12) + 1;
+              return ` ${d.note || ''}: ${d.y} (${xYear}-${String(xMonth).padStart(2,'0')})`;
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          type: 'linear',
+          min: 2023.0,
+          max: 2026.7,
+          ticks: {
+            stepSize: 0.25,
+            callback: v => {
+              const yr = Math.floor(v);
+              const mo = Math.round((v - yr) * 12) + 1;
+              if (mo === 1) return `${yr}`;
+              if (mo === 4) return `Q2`;
+              if (mo === 7) return `Q3`;
+              if (mo === 10) return `Q4`;
+              return '';
+            },
+            maxTicksLimit: 20,
+            font: { size: 11 }
+          },
+          grid: { color: '#F0F0F0' }
+        },
+        y: {
+          min: bd.yMin, max: bd.yMax,
+          title: { display: true, text: bd.yLabel, font: { size: 12 } },
+          ticks: { font: { size: 11 } },
+          grid: { color: '#F0F0F0' }
+        }
+      }
+    }
+  });
+  myChart.data.datasets.forEach(ds => { ds.showLine = true; });
+  myChart.update();
+  buildLegend(tabKey);
+}
+
+function switchTab(tabKey, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  initChart(tabKey);
+}
+
+// 초기 로드
+window.addEventListener('DOMContentLoaded', () => { initChart('mmlu'); });
+</script>
+</body>
+</html>

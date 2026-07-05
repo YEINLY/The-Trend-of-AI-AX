@@ -1,0 +1,3892 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI/AX 세미나 및 박람회 | 마케팅운영팀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #4F46E5;
+    --primary-light: #818CF8;
+    --primary-dark: #3730A3;
+    --accent: #06B6D4;
+    --accent-green: #059669;
+    --accent-orange: #D97706;
+    --accent-red: #DC2626;
+    --bg: #F7F8FA;
+    --bg-subtle: #FAFBFC;
+    --card: #FFFFFF;
+    --text: #111827;
+    --text-muted: #6B7280;
+    --text-light: #9CA3AF;
+    --border: #E5E7EB;
+    --border-light: #F3F4F6;
+    --shadow: 0 1px 2px rgba(0,0,0,0.05), 0 1px 4px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 8px rgba(0,0,0,0.06), 0 2px 4px rgba(0,0,0,0.04);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-lg: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
+  }
+
+  /* HEADER */
+  .header {
+    background: #FFFFFF;
+    color: var(--text);
+    padding: 11px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+  .header-icon {
+    width: 32px; height: 32px;
+    background: #EEF2FF;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .header-title { font-size: 15px; font-weight: 700; letter-spacing: -0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+  .header-subtitle { font-size: 11px; color: var(--text-muted); margin-top: 1px; white-space: nowrap; font-weight: 400; }
+  .header-right { display: flex; flex-direction: row; align-items: center; gap: 8px; flex-shrink: 0; }
+  .header-right .date-badge {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  .btn-print {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex; align-items: center; gap: 4px;
+    white-space: nowrap;
+  }
+  .btn-print:hover { background: var(--border); color: var(--text); }
+
+  /* MAIN LAYOUT */
+  .main { max-width: 1400px; margin: 0 auto; padding: 22px 24px 48px; }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .stat-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .stat-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .stat-icon.blue { background: #EEF2FF; }
+  .stat-icon.cyan { background: #ECFEFF; }
+  .stat-icon.green { background: #ECFDF5; }
+  .stat-icon.orange { background: #FFFBEB; }
+  .stat-num { font-size: 20px; font-weight: 700; color: var(--text); }
+  .stat-label { font-size: 11px; color: var(--text-muted); margin-top: 2px; font-weight: 500; }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: -0.2px;
+  }
+  .section-title .badge {
+    background: #EEF2FF;
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    border: 1px solid #C7D2FE;
+  }
+
+  /* SEARCH + KEYWORD FILTER */
+  .keyword-section {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .search-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .search-input-wrap {
+    flex: 1;
+    position: relative;
+  }
+  .search-input-wrap .search-icon {
+    position: absolute;
+    left: 10px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: var(--text-light);
+    pointer-events: none;
+  }
+  .search-input {
+    width: 100%;
+    padding: 8px 10px 8px 30px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--text);
+    outline: none;
+    background: var(--bg);
+    transition: border-color 0.15s;
+  }
+  .search-input:focus { border-color: var(--primary); background: #fff; }
+  .search-input::placeholder { color: var(--text-light); }
+  .search-clear {
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .search-clear:hover { background: #FEE2E2; color: var(--accent-red); border-color: #FECACA; }
+
+  .keyword-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .keyword-chip {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-muted);
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .keyword-chip:hover { border-color: var(--primary-light); color: var(--primary); background: #EEF2FF; }
+  .keyword-chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .keyword-chip.reset {
+    background: var(--bg);
+    color: var(--text-muted);
+    border-color: var(--border);
+  }
+  .keyword-chip.reset:hover { background: #FEE2E2; color: var(--accent-red); border-color: #FECACA; }
+
+  /* TWO-COLUMN LAYOUT */
+  .two-col { display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: stretch; }
+
+  /* CALENDAR */
+  .calendar-section { display: flex; flex-direction: column; gap: 14px; height: 100%; }
+
+  /* 월 탭 셀렉터 */
+  .cal-month-tabs {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .cal-month-tabs-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-right: 4px;
+    white-space: nowrap;
+  }
+  .cal-tab {
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: all 0.15s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .cal-tab:hover { border-color: var(--primary-light); color: var(--primary); background: #EEF2FF; }
+  .cal-tab.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  #calendarContainer { flex: 1; display: flex; flex-direction: column; }
+
+  .cal-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    flex: 1;
+  }
+  .cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .cal-month {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+  }
+  .cal-dow {
+    text-align: center;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-light);
+    padding: 6px 0;
+  }
+  .cal-dow:first-child { color: #EF4444; }
+  .cal-dow:last-child { color: #3B82F6; }
+  .cal-day {
+    min-height: 66px;
+    border-radius: 7px;
+    padding: 5px;
+    position: relative;
+    transition: background 0.1s;
+  }
+  .cal-day:hover { background: var(--bg); }
+  .cal-day.today { background: #F5F3FF; }
+  .cal-day.other-month { opacity: 0.25; }
+  .cal-day-num {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .cal-day.today .cal-day-num {
+    background: var(--primary);
+    color: #fff;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+  }
+  .cal-day.sun .cal-day-num { color: #EF4444; }
+  .cal-day.sat .cal-day-num { color: #3B82F6; }
+
+  .event-pill {
+    display: block;
+    font-size: 9px;
+    font-weight: 600;
+    padding: 2px 4px;
+    border-radius: 3px;
+    margin-bottom: 2px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: opacity 0.1s;
+    line-height: 1.4;
+  }
+  .event-pill:hover { opacity: 0.75; }
+  .event-pill.cat-0 { background: #EEF2FF; color: #4338CA; border-left: 2px solid #6366F1; }
+  .event-pill.cat-1 { background: #ECFEFF; color: #0E7490; border-left: 2px solid #06B6D4; }
+  .event-pill.cat-2 { background: #F0FDF4; color: #15803D; border-left: 2px solid #22C55E; }
+  .event-pill.cat-3 { background: #FFF7ED; color: #C2410C; border-left: 2px solid #F97316; }
+  .event-pill.cat-4 { background: #FDF4FF; color: #7E22CE; border-left: 2px solid #A855F7; }
+  .event-pill.dim { opacity: 0.15 !important; pointer-events: none; }
+
+  /* EVENT MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.4);
+    z-index: 1000;
+    backdrop-filter: blur(3px);
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    max-width: 520px;
+    width: 90%;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.1);
+    position: relative;
+    max-height: 85vh;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+  }
+  .modal-close {
+    position: absolute;
+    top: 14px; right: 14px;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .modal-close:hover { background: #FEE2E2; color: var(--accent-red); border-color: #FECACA; }
+  .modal-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    border: 1px solid transparent;
+  }
+  .modal-name { font-size: 17px; font-weight: 800; margin-bottom: 5px; line-height: 1.3; letter-spacing: -0.4px; }
+  .modal-date { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-weight: 500; }
+  .modal-desc { font-size: 13px; line-height: 1.75; color: var(--text-muted); margin-bottom: 12px; }
+  .modal-sessions { margin-bottom: 12px; }
+  .modal-sessions-title { font-size: 10px; font-weight: 700; color: var(--text-light); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.7px; }
+  .session-tag {
+    display: inline-block;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 11px;
+    margin: 2px;
+    font-weight: 500;
+  }
+  .modal-keywords { margin-bottom: 12px; }
+  .modal-kw-tag {
+    display: inline-block;
+    background: #EEF2FF;
+    color: var(--primary);
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 11px;
+    margin: 2px;
+    font-weight: 600;
+    border: 1px solid #C7D2FE;
+  }
+
+  /* PROMO SECTION */
+  .modal-promo {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .modal-promo-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .modal-promo-text {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .modal-highlights { display: flex; flex-direction: column; gap: 5px; }
+  .modal-highlight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .modal-highlight-item::before {
+    content: "✓";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px; height: 16px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 9px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .modal-actions { display: flex; gap: 8px; }
+  .btn-primary {
+    flex: 1;
+    padding: 10px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    text-decoration: none;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    font-family: inherit;
+  }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-secondary {
+    padding: 10px 14px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    font-family: inherit;
+  }
+  .btn-secondary:hover { background: #ECFDF5; border-color: var(--accent-green); color: var(--accent-green); }
+  .btn-secondary.reminded { background: #ECFDF5; border-color: var(--accent-green); color: var(--accent-green); }
+  .btn-edit {
+    flex: 1;
+    padding: 8px 12px;
+    background: #EEF2FF;
+    color: var(--primary);
+    border: 1px solid #C7D2FE;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    font-family: inherit;
+  }
+  .btn-edit:hover { background: #E0E7FF; }
+  .btn-danger {
+    flex: 1;
+    padding: 8px 12px;
+    background: #FEF2F2;
+    color: var(--accent-red);
+    border: 1px solid #FECACA;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    font-family: inherit;
+  }
+  .btn-danger:hover { background: #FEE2E2; }
+
+  /* RIGHT SIDEBAR */
+  .sidebar { display: flex; flex-direction: column; gap: 14px; }
+
+  /* FEATURED EVENTS */
+  .featured-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .featured-event {
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-light);
+    cursor: pointer;
+    transition: all 0.12s;
+    border-radius: 6px;
+  }
+  .featured-event:last-child { border-bottom: none; padding-bottom: 0; }
+  .featured-event:hover { background: var(--bg); padding-left: 6px; }
+  .featured-rank {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .rank-1 { background: #FEF3C7; color: #D97706; }
+  .rank-2 { background: #F3F4F6; color: #6B7280; }
+  .rank-3 { background: #FEF3C7; color: #92400E; }
+  .rank-other { background: #F3F4F6; color: var(--text-light); }
+  .featured-info { flex: 1; min-width: 0; }
+  .featured-name { font-size: 12px; font-weight: 700; margin-bottom: 2px; line-height: 1.3; color: var(--text); }
+  .featured-meta { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-weight: 500; }
+  .news-badge {
+    background: #FFFBEB;
+    color: #D97706;
+    border: 1px solid #FDE68A;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  /* REMINDER CARD */
+  .reminder-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    flex: 1;
+  }
+  .reminder-title { font-size: 13px; font-weight: 700; margin-bottom: 3px; display: flex; align-items: center; gap: 6px; color: var(--text); }
+  .reminder-sub { font-size: 11px; color: var(--text-muted); margin-bottom: 10px; font-weight: 500; }
+  .reminder-list { display: flex; flex-direction: column; gap: 6px; }
+  .reminder-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .reminder-item-name { font-size: 12px; font-weight: 600; color: var(--text); }
+  .reminder-item-date { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+  .reminder-remove {
+    background: #FEE2E2;
+    border: none;
+    color: var(--accent-red);
+    border-radius: 5px;
+    padding: 3px 7px;
+    font-size: 10px;
+    cursor: pointer;
+    flex-shrink: 0;
+    font-weight: 600;
+    transition: background 0.12s;
+    font-family: inherit;
+  }
+  .reminder-remove:hover { background: #FECACA; }
+  .reminder-empty { color: var(--text-light); font-size: 12px; text-align: center; padding: 20px 0; line-height: 1.7; }
+
+  /* LEGEND */
+  .legend-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .legend-items { display: flex; flex-direction: column; gap: 6px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 11px; cursor: pointer; font-weight: 500; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+  /* ALERT BANNER */
+  .alert-banner {
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .alert-banner.show { display: flex; }
+  .alert-banner-icon { font-size: 16px; }
+  .alert-banner-text { flex: 1; }
+  .alert-banner strong { color: #92400E; }
+  .alert-close { background: none; border: none; cursor: pointer; font-size: 14px; color: var(--text-light); }
+
+  /* SEARCH RESULT BADGE */
+  .search-result-badge {
+    display: none;
+    background: #EEF2FF;
+    color: var(--primary);
+    border: 1px solid #C7D2FE;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    align-items: center;
+    gap: 5px;
+  }
+  .search-result-badge.show { display: flex; }
+
+  /* NO EVENTS */
+  .no-events-msg {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--text-muted);
+    display: none;
+  }
+  .no-events-msg.show { display: block; }
+  .no-events-msg .icon { font-size: 36px; margin-bottom: 10px; }
+
+  /* PRINT STYLES */
+  @media print {
+    .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .modal-overlay, .btn-print, .alert-close { display: none !important; }
+    .keyword-section { display: none; }
+    .sidebar { display: none; }
+    .two-col { grid-template-columns: 1fr; }
+    body { background: #fff; }
+    .cal-card { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+    .chat-toggle, .chat-panel { display: none !important; }
+  }
+
+  /* =============================================
+     REGISTRATION MODAL
+  ============================================= */
+  .btn-reg {
+    background: var(--primary);
+    border: none;
+    color: #fff;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    display: flex; align-items: center; gap: 4px;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .btn-reg:hover { background: var(--primary-dark); }
+
+  .reg-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.45);
+    z-index: 1100;
+    backdrop-filter: blur(3px);
+    align-items: center;
+    justify-content: center;
+  }
+  .reg-overlay.open { display: flex; }
+
+  .reg-modal {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    width: 92%;
+    max-width: 640px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+  }
+  .reg-modal::-webkit-scrollbar { width: 4px; }
+  .reg-modal::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .reg-modal-header {
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    padding: 16px 20px;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .reg-modal-icon {
+    width: 36px; height: 36px;
+    background: #EEF2FF;
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .reg-modal-title { font-size: 14px; font-weight: 700; color: var(--text); }
+  .reg-modal-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .reg-close {
+    margin-left: auto;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .reg-close:hover { background: #FEE2E2; color: var(--accent-red); border-color: #FECACA; }
+
+  .reg-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-subtle);
+    flex-shrink: 0;
+  }
+  .reg-step-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: #fff;
+    transition: all 0.2s;
+  }
+  .reg-step-label.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .reg-step-label.done { background: var(--accent-green); color: #fff; border-color: var(--accent-green); }
+  .reg-step-arrow { color: var(--text-light); font-size: 14px; }
+
+  .reg-body { padding: 18px 20px; flex: 1; }
+
+  .reg-field { margin-bottom: 14px; }
+  .reg-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .reg-label .req { color: var(--accent-red); }
+  .reg-label .opt { color: var(--text-light); font-weight: 400; font-size: 11px; }
+  .reg-input, .reg-textarea, .reg-select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+    background: #fff;
+  }
+  .reg-input:focus, .reg-textarea:focus, .reg-select:focus { border-color: var(--primary); }
+  .reg-input::placeholder, .reg-textarea::placeholder { color: var(--text-light); }
+  .reg-textarea { resize: vertical; min-height: 68px; }
+  .reg-hint { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+  .reg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 520px) { .reg-row { grid-template-columns: 1fr; } }
+
+  .kw-grid { display: flex; flex-wrap: wrap; gap: 5px; }
+  .kw-check-label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.12s;
+    color: var(--text-muted);
+    user-select: none;
+  }
+  .kw-check-label input { display: none; }
+  .kw-check-label.checked { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .session-list { display: flex; flex-direction: column; gap: 5px; margin-bottom: 6px; }
+  .session-item { display: flex; gap: 5px; align-items: center; }
+  .session-item input {
+    flex: 1;
+    padding: 6px 9px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-family: inherit;
+    outline: none;
+    color: var(--text);
+  }
+  .session-item input:focus { border-color: var(--primary); }
+  .session-del {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: #FEE2E2;
+    border: none;
+    color: var(--accent-red);
+    cursor: pointer;
+    font-size: 11px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-family: inherit;
+  }
+  .session-del:hover { background: #FECACA; }
+  .session-add-btn {
+    padding: 5px 12px;
+    border-radius: 7px;
+    border: 1px dashed var(--border);
+    background: var(--bg);
+    color: var(--text-muted);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.12s;
+    font-family: inherit;
+  }
+  .session-add-btn:hover { border-color: var(--primary); color: var(--primary); background: #EEF2FF; }
+
+  .reg-actions {
+    display: flex;
+    gap: 8px;
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    background: var(--bg-subtle);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    flex-shrink: 0;
+  }
+
+  /* 검증 결과 (호환성 유지) */
+  .vr-header {
+    background: var(--bg);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--border);
+  }
+  .vr-avatar {
+    width: 44px; height: 44px;
+    background: #EEF2FF;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .vr-verdict { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .vr-verdict.pass { color: var(--accent-green); }
+  .vr-verdict.fail { color: var(--accent-red); }
+  .vr-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  .vr-list { display: flex; flex-direction: column; gap: 5px; margin-bottom: 5px; }
+  .vr-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    animation: msgFadeIn 0.15s ease;
+    border: 1px solid transparent;
+  }
+  .vr-item.pass { background: #F0FDF4; border-color: #BBF7D0; }
+  .vr-item.fail { background: #FEF2F2; border-color: #FECACA; }
+  .vr-item.warn { background: #FFFBEB; border-color: #FDE68A; }
+  .vr-icon { font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+  .vr-item-title { font-weight: 700; margin-bottom: 1px; }
+  .vr-item.pass .vr-item-title { color: #15803D; }
+  .vr-item.fail .vr-item-title { color: #B91C1C; }
+  .vr-item.warn .vr-item-title { color: #92400E; }
+  .vr-item-msg { color: var(--text-muted); font-size: 11px; line-height: 1.5; }
+
+  .vr-checking { text-align: center; padding: 40px 20px; }
+  .vr-checking-icon { font-size: 40px; margin-bottom: 12px; animation: spin 1.5s linear infinite; }
+  @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  .vr-checking-title { font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 5px; }
+  .vr-checking-sub { font-size: 12px; color: var(--text-muted); }
+
+  .reg-success-area { text-align: center; padding: 32px 20px; }
+  .reg-success-icon { font-size: 48px; margin-bottom: 12px; }
+  .reg-success-title { font-size: 17px; font-weight: 800; color: var(--accent-green); margin-bottom: 8px; }
+  .reg-success-sub { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+  @media print {
+    .reg-overlay, .btn-reg { display: none !important; }
+  }
+
+  /* =============================================
+     CHATBOT
+  ============================================= */
+  .chat-fab-wrap {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 950;
+  }
+  .chat-toggle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 22px;
+    box-shadow: 0 4px 16px rgba(79,70,229,0.35);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.15s, box-shadow 0.15s;
+    position: relative;
+  }
+  .chat-toggle:hover { transform: scale(1.06); box-shadow: 0 6px 24px rgba(79,70,229,0.5); }
+  .chat-toggle.open { background: #374151; font-size: 18px; }
+  .chat-badge {
+    position: absolute;
+    top: -2px; right: -2px;
+    background: var(--accent-red);
+    color: #fff;
+    border-radius: 50%;
+    width: 18px; height: 18px;
+    font-size: 9px;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid #fff;
+    animation: badgePulse 2s infinite;
+  }
+  @keyframes badgePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+  }
+
+  .chat-panel {
+    position: fixed;
+    bottom: 84px;
+    right: 24px;
+    width: 340px;
+    max-height: 540px;
+    background: #fff;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+    border: 1px solid var(--border);
+    z-index: 940;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .chat-panel.open {
+    display: flex;
+    animation: chatSlideUp 0.2s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes chatSlideUp {
+    from { opacity: 0; transform: translateY(16px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .chat-header {
+    background: var(--primary);
+    color: #fff;
+    padding: 11px 15px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+  }
+  .chat-header-avatar {
+    width: 30px; height: 30px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .chat-header-info { flex: 1; }
+  .chat-header-name { font-size: 13px; font-weight: 700; }
+  .chat-header-status { font-size: 10px; opacity: 0.85; display: flex; align-items: center; gap: 4px; margin-top: 1px; }
+  .chat-status-dot { width: 6px; height: 6px; background: #4ADE80; border-radius: 50%; }
+  .chat-close-btn {
+    background: rgba(255,255,255,0.12);
+    border: none;
+    color: #fff;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s;
+    font-family: inherit;
+  }
+  .chat-close-btn:hover { background: rgba(255,255,255,0.25); }
+  .chat-settings-btn {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    width: 26px; height: 26px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s;
+    flex-shrink: 0;
+    font-family: inherit;
+  }
+  .chat-settings-btn:hover { background: rgba(255,255,255,0.22); }
+
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+  }
+  .chat-messages::-webkit-scrollbar { width: 3px; }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .chat-msg-row { display: flex; align-items: flex-end; gap: 5px; }
+  .chat-msg-row.user { flex-direction: row-reverse; }
+
+  .chat-avatar {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: #EEF2FF;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .chat-msg {
+    max-width: 82%;
+    padding: 9px 12px;
+    border-radius: 14px;
+    font-size: 12.5px;
+    line-height: 1.65;
+    animation: msgFadeIn 0.15s ease;
+  }
+  @keyframes msgFadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .chat-msg.bot { background: var(--bg); color: var(--text); border-bottom-left-radius: 3px; border: 1px solid var(--border); }
+  .chat-msg.user { background: var(--primary); color: #fff; border-bottom-right-radius: 3px; }
+  .chat-msg a { color: var(--primary); text-decoration: underline; }
+  .chat-msg.user a { color: #C7D2FE; }
+
+  .chat-typing {
+    display: flex; align-items: center; gap: 3px;
+    padding: 9px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    border-bottom-left-radius: 3px;
+    align-self: flex-start;
+  }
+  .chat-typing span {
+    width: 6px; height: 6px;
+    background: var(--text-light);
+    border-radius: 50%;
+    animation: typingBounce 1.2s infinite;
+  }
+  .chat-typing span:nth-child(2) { animation-delay: 0.2s; }
+  .chat-typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-5px); }
+  }
+
+  .chat-quick-replies {
+    padding: 6px 8px;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 5px;
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+    min-height: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .chat-quick-replies::-webkit-scrollbar { display: none; }
+  .chat-quick-replies:empty { padding: 0; border-top: none; }
+  .chat-qr {
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.12s;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-family: inherit;
+  }
+  .chat-qr:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .chat-input-row {
+    display: flex;
+    gap: 7px;
+    padding: 8px 10px;
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .chat-input {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+    background: var(--bg);
+    transition: border-color 0.15s;
+    color: var(--text);
+  }
+  .chat-input:focus { border-color: var(--primary); background: #fff; }
+  .chat-input::placeholder { color: var(--text-light); }
+  .chat-send-btn {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s;
+    flex-shrink: 0;
+    font-family: inherit;
+  }
+  .chat-send-btn:hover { background: var(--primary-dark); }
+
+  .chat-event-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-top: 4px;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .chat-event-card:hover { background: #EEF2FF; border-color: var(--primary-light); }
+  .chat-event-card-name { font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 2px; }
+  .chat-event-card-meta { font-size: 10px; color: var(--text-muted); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .two-col { grid-template-columns: 1fr; align-items: start; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .calendar-section { height: auto; }
+    #calendarContainer { flex: none; }
+    .cal-card { flex: none; }
+    .reminder-card { flex: none; }
+  }
+
+  @media (max-width: 768px) {
+    .header { padding: 10px 16px; gap: 10px; }
+    .header-title { font-size: 14px; }
+    .header-subtitle { display: none; }
+    .header-right .date-badge { display: none; }
+
+    .main { padding: 14px 12px 32px; }
+    .stats-bar { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .stat-card { padding: 12px 14px; gap: 10px; }
+    .stat-icon { width: 36px; height: 36px; font-size: 18px; }
+    .stat-num { font-size: 22px; }
+
+    .filter-section { overflow-x: auto; scrollbar-width: none; }
+    .filter-section::-webkit-scrollbar { display: none; }
+    .keyword-chips { flex-wrap: nowrap; overflow-x: auto; }
+    .keyword-chip { flex-shrink: 0; }
+
+    .cal-grid { grid-template-columns: 1fr 1fr; }
+
+    .chat-panel {
+      width: calc(100vw - 24px) !important;
+      right: 12px !important;
+      bottom: 76px !important;
+    }
+
+    .two-col { gap: 12px; }
+  }
+
+  @media (max-width: 480px) {
+    .header { padding: 9px 12px; }
+    .header-icon { width: 32px; height: 32px; font-size: 17px; }
+    .header-title { font-size: 13px; }
+    .stats-bar { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stat-card { padding: 10px 12px; }
+    .cal-grid { grid-template-columns: 1fr; }
+    .chat-panel { width: calc(100vw - 16px) !important; right: 8px !important; }
+  }
+
+  /* =============================================
+     AI 트렌드 분석 섹션
+  ============================================= */
+  .trend-section {
+    margin-top: 20px;
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .trend-section-header {
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .trend-section-header:hover { background: var(--bg); }
+  .trend-section-icon {
+    width: 36px; height: 36px;
+    background: #EEF2FF;
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .trend-section-title { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 7px; color: var(--text); }
+  .trend-section-badge {
+    background: #EEF2FF;
+    border: 1px solid #C7D2FE;
+    color: var(--primary);
+    font-size: 10px; font-weight: 600;
+    padding: 2px 8px; border-radius: 20px;
+  }
+  .trend-section-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .trend-toggle-btn {
+    margin-left: auto;
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--text-muted); border-radius: var(--radius-sm);
+    padding: 5px 12px; font-size: 11px; font-weight: 600;
+    cursor: pointer; transition: all 0.12s; flex-shrink: 0;
+    font-family: inherit;
+  }
+  .trend-toggle-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+  .trend-body { padding: 20px; }
+
+  .trend-stats-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px;
+  }
+  @media (max-width: 900px) { .trend-stats-row { grid-template-columns: repeat(2, 1fr); } }
+  .trend-stat {
+    background: var(--bg-subtle); border-radius: var(--radius);
+    padding: 12px 14px; border: 1px solid var(--border); text-align: center;
+  }
+  .trend-stat-num { font-size: 18px; font-weight: 800; color: var(--text); }
+  .trend-stat-label { font-size: 11px; color: var(--text-muted); margin-top: 3px; line-height: 1.4; }
+  .trend-stat-source { font-size: 10px; color: var(--text-light); margin-top: 2px; }
+
+  .trend-cards-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px;
+  }
+  @media (max-width: 900px) { .trend-cards-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .trend-cards-grid { grid-template-columns: 1fr; } }
+
+  .trend-card {
+    border-radius: var(--radius); padding: 14px 16px;
+    border: 1px solid var(--border); background: #fff;
+    transition: box-shadow 0.12s;
+    display: flex; flex-direction: column;
+  }
+  .trend-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+  .trend-card-icon { font-size: 22px; margin-bottom: 8px; }
+  .trend-card-title { font-size: 13px; font-weight: 700; margin-bottom: 5px; line-height: 1.3; color: var(--text); }
+  .trend-card-stat {
+    font-size: 10px; font-weight: 700; color: var(--primary);
+    background: #EEF2FF; border: 1px solid #C7D2FE; border-radius: 5px;
+    padding: 2px 8px; display: inline-block; margin-bottom: 8px; line-height: 1.5;
+  }
+  .trend-card-desc { font-size: 12px; color: var(--text-muted); line-height: 1.65; margin-bottom: 9px; flex: 1; }
+  .trend-card-events { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; }
+  .trend-event-tag {
+    font-size: 10px; font-weight: 500;
+    padding: 2px 8px; border-radius: 20px;
+    background: var(--bg); color: var(--text-muted);
+    cursor: pointer; border: 1px solid var(--border);
+    transition: all 0.12s;
+  }
+  .trend-event-tag:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .trend-footer {
+    font-size: 11px; color: var(--text-light);
+    border-top: 1px solid var(--border); padding-top: 10px;
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  }
+
+  @media print { .trend-section { break-inside: avoid; } .trend-body { display: block !important; } }
+
+  /* ── 뉴스 헤드라인 바 (전체 너비 그리드) ── */
+  .trend-news-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 900px) { .trend-news-bar { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .trend-news-bar { grid-template-columns: 1fr; } }
+  .trend-news-item {
+    background: var(--bg-subtle); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 10px 12px;
+    cursor: pointer; transition: all 0.12s;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .trend-news-item:hover { background: #EEF2FF; border-color: var(--primary-light); }
+  .trend-news-time { font-size: 10px; color: var(--primary); font-weight: 700; }
+  .trend-news-title { font-size: 12px; font-weight: 700; color: var(--text); line-height: 1.4; }
+  .trend-news-desc { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── 카드뉴스 미니멀 ── */
+  .trend-cardnews-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px;
+  }
+  .trend-report-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--primary);
+    color: #fff; border: none; border-radius: var(--radius-sm);
+    padding: 6px 12px; font-size: 12px; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+    transition: background 0.12s; font-family: inherit; white-space: nowrap;
+  }
+  .trend-report-btn:hover { background: var(--primary-dark); }
+  .tcn-minimal-list {
+    display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px;
+  }
+  .tcn-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px; border-radius: var(--radius-sm);
+    background: var(--bg-subtle); border: 1px solid var(--border);
+    cursor: pointer; transition: background 0.12s;
+    text-decoration: none; color: inherit;
+  }
+  .tcn-row:hover { background: #EEF2FF; border-color: var(--primary-light); }
+  .tcn-row-num {
+    font-size: 11px; font-weight: 700; color: var(--text-light);
+    width: 18px; flex-shrink: 0;
+  }
+  .tcn-row-title { font-size: 13px; font-weight: 600; color: var(--text); flex: 1; }
+  .tcn-row-kws { display: flex; gap: 4px; flex-wrap: wrap; }
+  .tcn-row-kw {
+    font-size: 10px; font-weight: 600; color: var(--primary);
+    background: #EEF2FF; border: 1px solid #C7D2FE; border-radius: 4px; padding: 2px 6px;
+  }
+
+  /* ── 5대 트렌드 서브 토글 ── */
+  .trend-sub-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 0; cursor: pointer; user-select: none;
+    border-top: 1px solid var(--border); margin-top: 4px;
+  }
+  .trend-sub-title { font-size: 14px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 7px; }
+  .trend-sub-toggle-btn {
+    background: var(--bg); border: 1px solid var(--border);
+    color: var(--text-muted); border-radius: 6px;
+    padding: 3px 10px; font-size: 11px; font-weight: 500;
+    cursor: pointer; font-family: inherit; transition: all 0.12s;
+  }
+  .trend-sub-toggle-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+  /* ============================================================
+     FUTURISTIC DESIGN LAYER
+     ============================================================ */
+
+  /* Background — dot grid + floating orbs */
+  body { background: #EEF0F8; position: relative; }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(79,70,229,0.07) 0%, transparent 55%),
+      radial-gradient(circle at 80% 80%, rgba(6,182,212,0.05) 0%, transparent 50%),
+      radial-gradient(circle, rgba(79,70,229,0.045) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 26px 26px;
+    pointer-events: none; z-index: 0;
+    animation: orbDrift 18s ease-in-out infinite;
+  }
+  @keyframes orbDrift {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+  #bgCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  .header { position: relative; z-index: 101; }
+  .main { position: relative; z-index: 1; }
+  .chat-fab-wrap, .chat-panel { z-index: 200; }
+
+  /* Header — dark gradient + aurora shimmer */
+  .header {
+    background: linear-gradient(110deg, #0D0B26 0%, #1B1464 50%, #0C1A3A 100%) !important;
+    border-bottom: 1px solid rgba(99,102,241,0.28) !important;
+    box-shadow: 0 2px 20px rgba(79,70,229,0.2) !important;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(99,102,241,0.14) 35%, rgba(6,182,212,0.07) 65%, transparent 100%);
+    animation: auroraShift 10s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes auroraShift {
+    0%, 100% { opacity: 0.5; transform: translateX(-20%); }
+    50%       { opacity: 1;   transform: translateX(20%); }
+  }
+  .header-left, .header-right { position: relative; z-index: 1; }
+  .header-icon { background: rgba(99,102,241,0.22) !important; border: 1px solid rgba(99,102,241,0.38) !important; }
+  .header-title { color: #fff !important; }
+  .header-subtitle { color: rgba(165,180,252,0.8) !important; }
+  .header-right .date-badge { background: rgba(255,255,255,0.09) !important; border-color: rgba(255,255,255,0.16) !important; color: rgba(255,255,255,0.72) !important; }
+  .btn-print { background: rgba(255,255,255,0.09) !important; border-color: rgba(255,255,255,0.2) !important; color: rgba(255,255,255,0.82) !important; }
+  .btn-print:hover { background: rgba(255,255,255,0.2) !important; color: #fff !important; }
+
+  /* Stat cards — gradient top bar + hover lift */
+  .stat-card { position: relative; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s !important; }
+  .stat-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; border-radius: 2px 2px 0 0;
+  }
+  .stat-card:nth-child(1)::before { background: linear-gradient(90deg, #4F46E5, #818CF8, #06B6D4); }
+  .stat-card:nth-child(2)::before { background: linear-gradient(90deg, #06B6D4, #22D3EE, #818CF8); }
+  .stat-card:nth-child(3)::before { background: linear-gradient(90deg, #059669, #34D399, #06B6D4); }
+  .stat-card:hover { transform: translateY(-3px) !important; box-shadow: 0 8px 28px rgba(79,70,229,0.13) !important; }
+  .stat-num {
+    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Section titles — gradient left accent */
+  .section-title::before {
+    content: ''; display: inline-block; width: 3px; height: 14px; border-radius: 2px;
+    background: linear-gradient(180deg, #4F46E5, #06B6D4); flex-shrink: 0;
+  }
+
+  /* Keyword chips — neon glow */
+  .keyword-chip.active {
+    background: linear-gradient(135deg, #4F46E5, #7C3AED) !important;
+    box-shadow: 0 0 14px rgba(79,70,229,0.45), 0 0 28px rgba(79,70,229,0.15) !important;
+    border-color: transparent !important;
+  }
+  .keyword-chip:not(.reset):hover { box-shadow: 0 0 8px rgba(79,70,229,0.18) !important; }
+
+  /* AI 트렌드 섹션 — premium dark header */
+  .trend-section { border-color: rgba(79,70,229,0.15) !important; box-shadow: 0 2px 16px rgba(79,70,229,0.07) !important; }
+  .trend-section-header {
+    background: linear-gradient(110deg, #0D0B26 0%, #1B1464 60%, #0E2044 100%) !important;
+    border-bottom: 1px solid rgba(99,102,241,0.22) !important;
+    color: #fff !important; position: relative; overflow: hidden;
+  }
+  .trend-section-header::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(6,182,212,0.1) 50%, transparent 100%);
+    animation: trendShimmer 7s ease-in-out infinite; pointer-events: none;
+  }
+  @keyframes trendShimmer {
+    0%, 100% { opacity: 0; transform: translateX(-100%); }
+    50%       { opacity: 1; transform: translateX(100%); }
+  }
+  .trend-section-header > * { position: relative; z-index: 1; }
+  .trend-section-title { color: #fff !important; }
+  .trend-section-sub { color: rgba(165,180,252,0.72) !important; }
+  .trend-section-icon { background: rgba(99,102,241,0.22) !important; border: 1px solid rgba(99,102,241,0.32) !important; }
+  .trend-section-badge { background: rgba(99,102,241,0.22) !important; border-color: rgba(99,102,241,0.32) !important; color: #A5B4FC !important; }
+  .trend-toggle-btn { background: rgba(255,255,255,0.1) !important; border-color: rgba(255,255,255,0.2) !important; color: rgba(255,255,255,0.82) !important; position: relative; z-index: 1; }
+  .trend-toggle-btn:hover { background: rgba(255,255,255,0.22) !important; color: #fff !important; border-color: rgba(255,255,255,0.36) !important; }
+
+  /* Chat toggle — neon pulse ring */
+  .chat-toggle {
+    box-shadow: 0 4px 20px rgba(79,70,229,0.45) !important;
+    animation: chatNeonPulse 3s ease-in-out infinite !important;
+  }
+  @keyframes chatNeonPulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(79,70,229,0.45), 0 0 0 0 rgba(79,70,229,0.3); }
+    50%       { box-shadow: 0 4px 32px rgba(79,70,229,0.6), 0 0 0 10px rgba(79,70,229,0); }
+  }
+
+  /* =============================================
+     뷰 토글 (캘린더 ↔ 리스트) + ICS 내보내기
+  ============================================= */
+  .view-toggle {
+    display: flex;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .view-toggle button {
+    border: none;
+    background: #fff;
+    padding: 4px 12px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.12s;
+    white-space: nowrap;
+  }
+  .view-toggle button + button { border-left: 1px solid var(--border); }
+  .view-toggle button.active { background: var(--primary); color: #fff; }
+
+  /* =============================================
+     리스트 뷰
+  ============================================= */
+  .list-view { display: flex; flex-direction: column; gap: 8px; }
+  .list-event {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: all 0.12s;
+    box-shadow: var(--shadow);
+  }
+  .list-event:hover { border-color: var(--primary-light); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+  .list-event.ended { opacity: 0.55; }
+  .list-date {
+    text-align: center;
+    width: 54px;
+    flex-shrink: 0;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 4px;
+  }
+  .list-date-month { font-size: 10px; font-weight: 700; color: var(--primary); }
+  .list-date-day { font-size: 18px; font-weight: 800; color: var(--text); line-height: 1.2; }
+  .list-info { flex: 1; min-width: 0; }
+  .list-name { font-size: 13px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .list-cat { font-size: 9px; font-weight: 700; padding: 1px 7px; border-radius: 20px; }
+  .list-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .list-kws { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 5px; }
+  .list-kw {
+    font-size: 10px; font-weight: 600; color: var(--primary);
+    background: #EEF2FF; border: 1px solid #C7D2FE;
+    padding: 1px 6px; border-radius: 4px;
+  }
+  .list-divider {
+    font-size: 11px; font-weight: 700; color: var(--text-light);
+    padding: 8px 2px 2px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .list-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* 상태 배지 (예정 D-n / 진행 중 / 종료) */
+  .status-pill {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .status-pill.upcoming { background: #EEF2FF; color: var(--primary); border: 1px solid #C7D2FE; }
+  .status-pill.ongoing  { background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; }
+  .status-pill.ended    { background: var(--bg); color: var(--text-light); border: 1px solid var(--border); }
+
+  @media (max-width: 768px) {
+    .list-event { padding: 10px 12px; gap: 10px; }
+  }
+  @media print {
+    .view-toggle, .cal-month-tabs { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<canvas id="bgCanvas"></canvas>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="header-icon">🤖</div>
+    <div>
+      <div class="header-title">AI/AX 세미나 및 박람회</div>
+      <div class="header-subtitle">마케팅운영팀 | 임직원 AI/AX 역량 강화 프로그램</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="date-badge" id="headerDate">📅 로딩 중...</div>
+    <button class="btn-reg" onclick="openRegModal()">➕ 행사 등록</button>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ALERT BANNER (reminders) -->
+  <div class="alert-banner" id="alertBanner">
+    <span class="alert-banner-icon">🔔</span>
+    <span class="alert-banner-text" id="alertText"></span>
+    <button class="alert-close" onclick="document.getElementById('alertBanner').classList.remove('show')">✕</button>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-icon blue">📋</div>
+      <div>
+        <div class="stat-num" id="statTotal">8</div>
+        <div class="stat-label">전체 등록 행사</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon cyan">🗓️</div>
+      <div>
+        <div class="stat-num" id="statUpcoming">8</div>
+        <div class="stat-label">예정 행사 (향후 6개월)</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green">🔔</div>
+      <div>
+        <div class="stat-num" id="statReminders">0</div>
+        <div class="stat-label">알림 설정 행사</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH + KEYWORD FILTER -->
+  <div class="keyword-section">
+    <div class="search-row">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" id="searchInput"
+          placeholder="행사명, 장소, 키워드로 검색..." oninput="onSearch(this.value)">
+      </div>
+      <button class="search-clear" onclick="clearSearch()">✕ 초기화</button>
+    </div>
+    <div class="keyword-row">
+      <span class="keyword-chip reset" onclick="resetFilter()">✕ 전체보기</span>
+      <span class="keyword-chip" onclick="filterByKeyword(this, 'AI에이전트')">🤖 AI에이전트</span>
+      <span class="keyword-chip" onclick="filterByKeyword(this, '생성형AI')">✨ 생성형AI</span>
+      <span class="keyword-chip" onclick="filterByKeyword(this, 'LLM')">🧠 LLM</span>
+      <span class="keyword-chip" onclick="filterByKeyword(this, '디지털전환')">🔄 디지털전환</span>
+      <span class="keyword-chip" onclick="filterByKeyword(this, '머신러닝')">📊 머신러닝</span>
+      <span class="keyword-chip" onclick="filterByKeyword(this, '자동화')">⚙️ 자동화</span>
+      <span class="keyword-chip" onclick="filterByKeyword(this, '피지컬AI')">🦾 피지컬AI</span>
+      <span class="keyword-chip" onclick="filterByKeyword(this, '엔터프라이즈AI')">🏢 엔터프라이즈AI</span>
+      <span class="keyword-chip" onclick="filterByKeyword(this, '스마트제조')">🏭 스마트제조</span>
+      <span class="keyword-chip" onclick="filterByKeyword(this, 'AI거버넌스')">⚖️ AI거버넌스</span>
+    </div>
+  </div>
+
+  <!-- SEARCH RESULT BADGE -->
+  <div class="search-result-badge" id="searchResultBadge"></div>
+
+  <!-- TWO-COLUMN LAYOUT -->
+  <div class="two-col">
+
+    <!-- CALENDAR SECTION -->
+    <div class="calendar-section">
+
+      <!-- 뷰 토글 + 월 탭 셀렉터 + ICS 내보내기 -->
+      <div class="cal-month-tabs">
+        <div class="view-toggle">
+          <button id="viewCalBtn" class="active" onclick="setViewMode('calendar')">📅 캘린더</button>
+          <button id="viewListBtn" onclick="setViewMode('list')">📋 리스트</button>
+        </div>
+        <span id="monthTabsGroup" style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">
+          <span class="cal-month-tabs-label">월 선택</span>
+          <button class="cal-tab active" id="calTab0" onclick="jumpToMonth(0)">7월</button>
+          <button class="cal-tab" id="calTab1" onclick="jumpToMonth(1)">8월</button>
+          <button class="cal-tab" id="calTab2" onclick="jumpToMonth(2)">9월</button>
+          <button class="cal-tab" id="calTab3" onclick="jumpToMonth(3)">10월</button>
+          <button class="cal-tab" id="calTab4" onclick="jumpToMonth(4)">11월</button>
+          <button class="cal-tab" id="calTab5" onclick="jumpToMonth(5)">12월</button>
+        </span>
+      </div>
+
+      <div id="noEventsMsg" class="no-events-msg">
+        <div class="icon">🔍</div>
+        <div>선택한 조건과 일치하는 행사가 없습니다</div>
+        <div style="font-size:12px; margin-top:8px;">다른 키워드를 선택하거나 전체보기를 눌러주세요</div>
+      </div>
+      <div id="calendarContainer"></div>
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- FEATURED EVENTS -->
+      <div class="featured-card">
+        <div class="section-title">🏆 주목할 일정 <span class="badge">뉴스 노출 기준</span></div>
+        <div id="featuredList"></div>
+      </div>
+
+      <!-- REMINDER CARD -->
+      <div class="reminder-card">
+        <div class="reminder-title">🔔 내 알림 목록</div>
+        <div class="reminder-sub">시작일 1주일 전에 자동 알림 표시</div>
+        <div class="reminder-list" id="reminderList">
+          <div class="reminder-empty">설정된 알림이 없습니다<br>행사를 클릭해 알림을 추가하세요</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- AI 트렌드 분석 섹션 (카드뉴스 중심 재편) -->
+  <div class="trend-section">
+    <div class="trend-section-header" onclick="toggleTrendSection()">
+      <div class="trend-section-icon">📈</div>
+      <div>
+        <div class="trend-section-title">
+          2026 AI 트렌드 분석
+          <span class="trend-section-badge">🗞️ 카드뉴스</span>
+          <span class="trend-section-badge">2026-06-30</span>
+        </div>
+        <div class="trend-section-sub">오늘의 AI 헤드라인 · 카드뉴스 5장 요약 · 클릭 시 전체 리포트 연동</div>
+      </div>
+      <button class="trend-toggle-btn" id="trendToggleBtn">▼ 펼치기</button>
+    </div>
+
+    <div id="trendBody" style="display:none">
+      <div class="trend-body">
+
+        <!-- 시장 통계 4종 -->
+        <div class="trend-stats-row">
+          <div class="trend-stat">
+            <div class="trend-stat-num">$105억</div>
+            <div class="trend-stat-label">2026년 LLM 시장 규모</div>
+            <div class="trend-stat-source">Grand View Research</div>
+          </div>
+          <div class="trend-stat">
+            <div class="trend-stat-num">35.9%</div>
+            <div class="trend-stat-label">AI 시장 연평균 성장률 (CAGR)</div>
+            <div class="trend-stat-source">Grand View Research</div>
+          </div>
+          <div class="trend-stat">
+            <div class="trend-stat-num">72%</div>
+            <div class="trend-stat-label">기업 Agentic AI 프로덕션 도입률</div>
+            <div class="trend-stat-source">Agentic AI Institute 2026</div>
+          </div>
+          <div class="trend-stat">
+            <div class="trend-stat-num">58%</div>
+            <div class="trend-stat-label">Physical AI 기업 도입률 (2년 내 80% 전망)</div>
+            <div class="trend-stat-source">Deloitte Global 2026</div>
+          </div>
+        </div>
+
+        <!-- ① 오늘의 AI 헤드라인 -->
+        <div class="section-title" style="margin-bottom:12px;">📰 오늘의 AI 헤드라인 <span class="badge">2026-06-30 GeekNews</span></div>
+        <div class="trend-news-bar">
+          <div class="trend-news-item" onclick="window.open(getLatestReport(),'_blank')">
+            <div class="trend-news-time">🕐 15시간 전</div>
+            <div class="trend-news-title">GPT-5.6 Sol 프리뷰 공개</div>
+            <div class="trend-news-desc">Sol·Terra·Luna 3-tier. ultra 서브에이전트 모드, Terminal-Bench 2.1 SOTA</div>
+          </div>
+          <div class="trend-news-item" onclick="window.open(getLatestReport(),'_blank')">
+            <div class="trend-news-time">🕐 3일 전</div>
+            <div class="trend-news-title">Anthropic Claude Tag 공개</div>
+            <div class="trend-news-desc">Slack 채널 상주 멀티플레이어 팀메이트 AI. Opus 4.8 기반, 8/3 기존 앱 종료</div>
+          </div>
+          <div class="trend-news-item" onclick="window.open(getLatestReport(),'_blank')">
+            <div class="trend-news-time">🕐 3일 전</div>
+            <div class="trend-news-title">AI시대 전문성 재설계 165P</div>
+            <div class="trend-news-desc">기업 AI 전환 5단계 프레임 + 개인 전문성 재설계 전략 (데이터오븐)</div>
+          </div>
+          <div class="trend-news-item" onclick="window.open(getLatestReport(),'_blank')">
+            <div class="trend-news-time">🕐 3일 전</div>
+            <div class="trend-news-title">Code as Agent Harness 서베이</div>
+            <div class="trend-news-desc">UIUC × Meta × Stanford 102P. 코드가 에이전트 실행 근간이라는 패러다임 전환</div>
+          </div>
+        </div>
+
+        <!-- ② 카드뉴스 요약 (미니멀) -->
+        <div class="trend-cardnews-header">
+          <div class="section-title" style="margin-bottom:0">카드뉴스 요약 <span class="badge">2026-06-30 · 5건</span></div>
+          <a href="#" onclick="event.preventDefault();window.open(getLatestReport(),'_blank')" class="trend-report-btn">전체 리포트 보기 →</a>
+        </div>
+        <div class="tcn-minimal-list">
+          <a class="tcn-row" href="#" onclick="event.preventDefault();window.open(getLatestReport(),'_blank')">
+            <span class="tcn-row-num">01</span>
+            <span class="tcn-row-title">오늘의 AI 트렌드 — 신규 서비스 5개 · 헤드라인 4건</span>
+            <div class="tcn-row-kws"><span class="tcn-row-kw">AI트렌드</span><span class="tcn-row-kw">GeekNews</span></div>
+          </a>
+          <a class="tcn-row" href="#" onclick="event.preventDefault();window.open(getLatestReport(),'_blank')">
+            <span class="tcn-row-num">02</span>
+            <span class="tcn-row-title">주목 AI 서비스 TOP 3 — GPT-5.6 Sol · Claude Tag · Gemini 3.5</span>
+            <div class="tcn-row-kws"><span class="tcn-row-kw">GPT5.6</span><span class="tcn-row-kw">ClaudeTag</span></div>
+          </a>
+          <a class="tcn-row" href="#" onclick="event.preventDefault();window.open(getLatestReport(),'_blank')">
+            <span class="tcn-row-num">03</span>
+            <span class="tcn-row-title">트렌드 키워드 — AgenticAI · 멀티에이전트 · 추론모델 · PhysicalAI</span>
+            <div class="tcn-row-kws"><span class="tcn-row-kw">AgenticAI</span><span class="tcn-row-kw">추론모델</span></div>
+          </a>
+          <a class="tcn-row" href="#" onclick="event.preventDefault();window.open(getLatestReport(),'_blank')">
+            <span class="tcn-row-num">04</span>
+            <span class="tcn-row-title">국내 AI 동향 — AI기본법 시행 · SKT B200 GPUaaS · 공공AI박람회</span>
+            <div class="tcn-row-kws"><span class="tcn-row-kw">AI기본법</span><span class="tcn-row-kw">소버린AI</span></div>
+          </a>
+          <a class="tcn-row" href="#" onclick="event.preventDefault();window.open(getLatestReport(),'_blank')">
+            <span class="tcn-row-num">05</span>
+            <span class="tcn-row-title">인사이트 &amp; 전망 — 에이전트 협업 능력이 새로운 변별력</span>
+            <div class="tcn-row-kws"><span class="tcn-row-kw">인사이트</span><span class="tcn-row-kw">전망</span></div>
+          </a>
+        </div>
+
+        <!-- ③ 5대 핵심 트렌드 -->
+        <div class="trend-sub-header" style="cursor:default">
+          <div class="trend-sub-title">🔑 5대 핵심 트렌드 <span class="badge">박람회 연계</span></div>
+        </div>
+        <div id="subTrendBody">
+          <div class="trend-cards-grid" style="margin-top:14px">
+
+            <div class="trend-card" style="border-top:3px solid #4F46E5">
+              <div class="trend-card-title">Agentic AI — 업무 주체로 진화</div>
+              <span class="trend-card-stat">Gartner: 기업 앱 40% 에이전트 탑재 · Agentic AI Institute: 프로덕션 도입률 72%</span>
+              <div class="trend-card-desc">AI가 단순 질의응답 도구에서 자율적으로 계획·실행·검증하는 업무 주체로 진화 중. 멀티 에이전트 오케스트레이션(여러 AI가 협력해 복잡한 업무를 분담)이 기업 핵심 경쟁력으로 부상했습니다. McKinsey에 따르면 에이전트 도입 기업의 생산성은 평균 71% 향상됐지만, 동시에 거버넌스 격차(60% 기업이 AI 리스크 관리 미비)가 도입 속도를 위협하는 최대 과제입니다. 마케팅·운영 업무 자동화에 직접 연결되는 트렌드입니다.</div>
+              <div class="trend-card-events">
+                <span class="trend-event-tag" onclick="openModal(3)">AI Summit Seoul &amp; EXPO 2026</span>
+              </div>
+            </div>
+
+            <div class="trend-card" style="border-top:3px solid #22C55E">
+              <div class="trend-card-title">Physical AI — APAC이 글로벌 선도</div>
+              <span class="trend-card-stat">Deloitte: 기업 58% 도입 · 2년 내 80% 전망 · 한국 APAC 선도국</span>
+              <div class="trend-card-desc">AI가 디지털 공간을 벗어나 로봇·드론·자율주행·스마트 제조 현장에 직접 투입되는 Physical AI 시대가 가속화 중. 제조·물류·국방 분야가 선행 도입을 주도하며, NVIDIA Groot·Figure 02 등 휴머노이드 협업 사례가 급증하고 있습니다. 한국은 반도체·자동차·조선 제조 기반 덕분에 APAC 최고 도입 속도를 기록하며 글로벌 Physical AI 표준 형성에 유리한 위치를 점하고 있습니다.</div>
+              <div class="trend-card-events">
+                <span class="trend-event-tag" onclick="openModal(5)">산업AI EXPO 2026</span>
+              </div>
+            </div>
+
+            <div class="trend-card" style="border-top:3px solid #F59E0B">
+              <div class="trend-card-title">AI ROI 증명 — 실험에서 인프라로</div>
+              <span class="trend-card-stat">McKinsey: 88% 도입 · Gartner: 프로젝트 40% 2027년 취소 예상</span>
+              <div class="trend-card-desc">AI 도입 기업의 88%가 파일럿 단계를 진행 중이지만, 실질적인 비즈니스 가치를 증명하는 기업은 소수에 불과합니다. Gartner는 ROI 설계 없이 추진된 AI 프로젝트 40%가 2027년 폐기될 것으로 경고합니다. 성공 기업들의 공통점은 '에이전트 투입 → 성과 측정 → 재배포' 사이클을 빠르게 반복하는 것입니다. 비용 효율과 실무 성과를 동시에 확인할 수 있는 행사가 핵심입니다.</div>
+              <div class="trend-card-events">
+                <span class="trend-event-tag" onclick="openModal(4)">AI FESTA 2026</span>
+              </div>
+            </div>
+
+            <div class="trend-card" style="border-top:3px solid #A855F7">
+              <div class="trend-card-title">AI 거버넌스 — 생존 조건으로</div>
+              <span class="trend-card-stat">EU AI Act 전면 시행 · 2026년 AI 관련 소송 2,000건 돌파 예상</span>
+              <div class="trend-card-desc">규제 리스크가 현실화됐습니다. 한국의 AI 기본법이 1월 시행됐고, EU AI Act 고위험 조항이 8월부터 적용됩니다. Gartner에 따르면 전 세계 35% 국가가 Sovereign AI(자국 AI 인프라)를 구축 중입니다. 특히 의료·금융·채용 등 고위험 산업에서는 Human-in-the-Loop 아키텍처가 표준화되고 있으며, 거버넌스 체계 없이 AI를 운용하는 기업은 법적·사회적 리스크를 고스란히 떠안게 됩니다.</div>
+              <div class="trend-card-events">
+                <span class="trend-event-tag" onclick="openModal(2)">ICML 2026</span>
+              </div>
+            </div>
+
+            <div class="trend-card" style="border-top:3px solid #06B6D4">
+              <div class="trend-card-title">엔터프라이즈 통합 — AI 전면 내장</div>
+              <span class="trend-card-stat">Gartner: $580억 생산성 SW 시장 AI로 재편 · B2B 구매 90% AI 에이전트 중개 전환(2028)</span>
+              <div class="trend-card-desc">ERP·CRM·협업툴에 AI가 '옵션'이 아닌 '기본 기능'으로 내장되는 Embedded AI 시대가 도래했습니다. Microsoft Copilot, Salesforce Einstein, SAP Joule 등 기업용 SW 전반이 AI 중심으로 재편되고 있습니다. B2B 구매의 90%가 2028년까지 AI 에이전트를 통한 자동 중개로 전환될 것으로 전망되며, 클라우드 기반 AI 네이티브 아키텍처가 신규 도입의 표준이 되고 있습니다.</div>
+              <div class="trend-card-events">
+                <span class="trend-event-tag" onclick="openModal(6)">AIoT Korea 2026</span>
+              </div>
+            </div>
+
+            <div class="trend-card" style="border-top:3px solid #EF4444; background:linear-gradient(135deg,#fff 0%,#FFF5F5 100%)">
+              <div class="trend-card-title">참가 우선순위 권고</div>
+              <span class="trend-card-stat">5대 트렌드 커버리지 × 임직원 활용도 × 접근성 종합 평가</span>
+              <div class="trend-card-desc">
+                <strong style="color:#0F172A">1순위</strong> AI Summit Seoul &amp; EXPO (8월) — Agentic·Physical·엔터프라이즈 3대 트렌드 동시 커버<br>
+                <strong style="color:#0F172A">2순위</strong> ICML 2026 (7월) — 글로벌 AI 연구 최전선·거버넌스 세션 집중<br>
+                <strong style="color:#0F172A">3순위</strong> 산업AI EXPO (10월) — Physical AI ROI 실증 사례 집중 수집<br>
+                <strong style="color:#0F172A">4순위</strong> AI FESTA (10월) — 중소·스타트업 AI ROI 사례 비용 효율 최상
+              </div>
+              <div class="trend-card-events">
+                <span class="trend-event-tag" onclick="openModal(3)">AI Summit Seoul</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 출처 -->
+        <div class="trend-footer" style="margin-top:16px">
+          <span>📚 출처:</span>
+          <span>Gartner Hype Cycle 2026</span><span>·</span>
+          <span>Grand View Research</span><span>·</span>
+          <span>Deloitte State of AI 2026</span><span>·</span>
+          <span>McKinsey AI Report 2026</span><span>·</span>
+          <span>Stanford AI Index 2026</span><span>·</span>
+          <span>Agentic AI Institute</span><span>·</span>
+          <span>WEF 2026 Enterprise Innovation</span><span>·</span>
+          <a href="#" onclick="event.preventDefault();window.open(getLatestReport(),'_blank')" style="color:var(--primary);font-weight:700;text-decoration:none">📄 전체 AI 트렌드 리포트</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- REGISTRATION MODAL -->
+<div class="reg-overlay" id="regOverlay" onclick="closeRegOnBg(event)">
+  <div class="reg-modal" id="regModal">
+
+    <div class="reg-modal-header">
+      <div class="reg-modal-icon">📝</div>
+      <div>
+        <div class="reg-modal-title">새 행사 등록 — 팀장 검증 프로세스</div>
+        <div class="reg-modal-sub">입력 완료 후 팀장 검증을 거쳐 최종 등록합니다</div>
+      </div>
+      <button class="reg-close" onclick="closeRegModal()">✕</button>
+    </div>
+
+    <div class="reg-steps">
+      <div class="reg-step-label active" id="rstep1">1. 정보 입력</div>
+      <div class="reg-step-arrow">›</div>
+      <div class="reg-step-label" id="rstep3">2. 등록 완료</div>
+    </div>
+
+    <!-- STEP 1: FORM -->
+    <div id="regFormSection">
+      <div class="reg-body">
+
+        <div class="reg-row">
+          <div class="reg-field">
+            <div class="reg-label">행사명 <span class="req">*</span></div>
+            <input type="text" class="reg-input" id="rName" placeholder="예: AI Innovation Summit 2026">
+          </div>
+          <div class="reg-field">
+            <div class="reg-label">짧은 이름 <span class="req">*</span> <span class="opt">(캘린더용, 12자 이내)</span></div>
+            <input type="text" class="reg-input" id="rNameShort" placeholder="예: AI Innovation" maxlength="15">
+          </div>
+        </div>
+
+        <div class="reg-row">
+          <div class="reg-field">
+            <div class="reg-label">시작일 <span class="req">*</span></div>
+            <input type="date" class="reg-input" id="rStart">
+          </div>
+          <div class="reg-field">
+            <div class="reg-label">종료일 <span class="req">*</span></div>
+            <input type="date" class="reg-input" id="rEnd">
+          </div>
+        </div>
+
+        <div class="reg-row">
+          <div class="reg-field">
+            <div class="reg-label">장소 <span class="req">*</span></div>
+            <input type="text" class="reg-input" id="rLocation" placeholder="예: 서울 COEX B홀">
+            <div class="reg-hint">수도권(서울·경기·인천) 행사만 등록 가능</div>
+          </div>
+          <div class="reg-field">
+            <div class="reg-label">카테고리 <span class="req">*</span></div>
+            <select class="reg-select" id="rCat">
+              <option value="">선택해주세요</option>
+              <option value="0">글로벌 학술 컨퍼런스</option>
+              <option value="1">AI 비즈니스 엑스포</option>
+              <option value="2">산업·제조 AX</option>
+              <option value="3">클라우드·인프라</option>
+              <option value="4">공공·정책</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="reg-field">
+          <div class="reg-label">공식 URL <span class="req">*</span></div>
+          <input type="url" class="reg-input" id="rUrl" placeholder="https://...">
+        </div>
+
+        <div class="reg-field">
+          <div class="reg-label">행사 설명 <span class="req">*</span> <span class="opt">(50자 이상)</span></div>
+          <textarea class="reg-textarea" id="rDesc" placeholder="행사의 주요 내용, 주제, 특징을 설명해주세요..."></textarea>
+          <div class="reg-hint" id="descCount">0자</div>
+        </div>
+
+        <div class="reg-field">
+          <div class="reg-label">주요 세션 <span class="req">*</span> <span class="opt">(최소 1개)</span></div>
+          <div class="session-list" id="sessionList">
+            <div class="session-item">
+              <input type="text" placeholder="세션명을 입력하세요">
+              <button class="session-del" onclick="delSession(this)">✕</button>
+            </div>
+          </div>
+          <button class="session-add-btn" onclick="addSession()">＋ 세션 추가</button>
+        </div>
+
+        <div class="reg-field">
+          <div class="reg-label">AI/AX 키워드 <span class="req">*</span> <span class="opt">(1개 이상)</span></div>
+          <div class="kw-grid" id="kwGrid"></div>
+        </div>
+
+        <div class="reg-row">
+          <div class="reg-field">
+            <div class="reg-label">주요 참가기업 <span class="opt">(선택 · 권장)</span></div>
+            <input type="text" class="reg-input" id="rOrgs" placeholder="예: 삼성전자, LG AI연구원, 네이버">
+            <div class="reg-hint">쉼표로 구분</div>
+          </div>
+          <div class="reg-field">
+            <div class="reg-label">예상 뉴스 노출 수 <span class="opt">(선택)</span></div>
+            <input type="number" class="reg-input" id="rNews" placeholder="예: 150" min="0">
+          </div>
+        </div>
+
+      </div><!-- /reg-body -->
+      <div class="reg-actions">
+        <button class="btn-secondary" onclick="closeRegModal()">취소</button>
+        <button class="btn-primary" style="flex:2" onclick="submitRegistrationDirect()">✅ 등록하기</button>
+      </div>
+    </div><!-- /regFormSection -->
+
+    <!-- STEP 3: SUCCESS -->
+    <div id="regSuccessSection" style="display:none">
+      <div class="reg-success-area">
+        <div class="reg-success-icon">🎉</div>
+        <div class="reg-success-title">행사 등록 완료!</div>
+        <div class="reg-success-sub" id="regSuccessMsg"></div>
+      </div>
+      <div class="reg-actions">
+        <button class="btn-primary" onclick="closeRegModal()">대시보드에서 확인하기</button>
+      </div>
+    </div>
+
+  </div><!-- /reg-modal -->
+</div><!-- /reg-overlay -->
+
+<!-- CHATBOT -->
+<div class="chat-fab-wrap">
+  <button class="chat-toggle" id="chatToggle" onclick="toggleChat()" title="AI 행사 도우미에게 물어보세요">🤖
+    <div class="chat-badge" id="chatBadge">1</div>
+  </button>
+</div>
+
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-header">
+    <div class="chat-header-avatar">🤖</div>
+    <div class="chat-header-info">
+      <div class="chat-header-name">AI 행사 도우미</div>
+      <div class="chat-header-status">
+        <div class="chat-status-dot"></div> 온라인 · 언제든 질문하세요
+      </div>
+    </div>
+    <button class="chat-settings-btn" onclick="showApiKeyModal()" title="OpenAI API 설정">⚙️</button>
+    <button class="chat-close-btn" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages"></div>
+  <div class="chat-quick-replies" id="quickReplies"></div>
+  <div class="chat-input-row">
+    <input type="text" class="chat-input" id="chatInput"
+      placeholder="예: ICML 언제야? 추천해줘"
+      onkeydown="if(event.key==='Enter')sendUserMessage()">
+    <button class="chat-send-btn" onclick="sendUserMessage()">➤</button>
+  </div>
+</div>
+
+<!-- API KEY MODAL -->
+<div id="apiKeyModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:10000;align-items:center;justify-content:center">
+  <div style="background:#fff;border-radius:20px;padding:28px 24px;width:340px;max-width:calc(100vw - 32px);box-shadow:0 8px 40px rgba(0,0,0,0.22)">
+    <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;color:#0F172A">🔑 OpenAI API 키 설정</h3>
+    <p style="font-size:12px;color:#64748B;margin-bottom:14px;line-height:1.6">API 키는 이 브라우저(localStorage)에만 저장되며<br>외부 서버로 전송되지 않습니다.</p>
+    <input id="apiKeyInput" type="password" placeholder="sk-..."
+      style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #E2E8F0;font-size:13px;outline:none;margin-bottom:6px;font-family:monospace;color:#0F172A"
+      onfocus="if(this.dataset.masked==='1'){this.value='';this.dataset.masked='0'}">
+    <p style="font-size:11px;color:#94A3B8;margin-bottom:18px">platform.openai.com → API Keys에서 발급</p>
+    <div style="display:flex;gap:8px">
+      <button onclick="saveApiKey()" style="flex:1;padding:10px;background:#4F46E5;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer">저장</button>
+      <button onclick="clearApiKey()" style="flex:1;padding:10px;background:#FEE2E2;color:#EF4444;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer">삭제</button>
+      <button onclick="closeApiKeyModal()" style="flex:1;padding:10px;background:#F1F5F9;color:#64748B;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer">취소</button>
+    </div>
+  </div>
+</div>
+
+<!-- EVENT MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOnBg(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+// =============================================
+// A-2: 트렌드 리포트 레지스트리 — 새 리포트 생성 시 파일명만 추가
+// =============================================
+const TREND_REPORTS = [
+  'AI_트렌드_리포트_2026-06-28.html',
+  // 이후 리포트는 아래에 날짜순으로 추가:
+  // 'AI_트렌드_리포트_2026-07-01.html',
+];
+function getLatestReport() {
+  return TREND_REPORTS[TREND_REPORTS.length - 1];
+}
+
+// =============================================
+// DATA
+// =============================================
+const EVENTS = [
+  {
+    id: 1,
+    name: "AID 2026 (Automotive Innovation Day)",
+    nameShort: "AID 2026",
+    start: "2026-07-01",
+    end:   "2026-07-01",
+    location: "수원컨벤션센터",
+    url: "https://www.slexn.com/event/aid-2026/",
+    description: "자동차·모빌리티 산업의 디지털 전환과 AI 활용 사례를 집중적으로 다루는 국내 대표 자동차 기술 컨퍼런스. 올해 15회를 맞아 'Driving the Era of Intelligent Mobility'를 주제로, SDV(Software Defined Vehicle) 시대의 개발 혁신과 미래 모빌리티 전략을 조망합니다.",
+    sessions: ["자율주행 AI", "차량 데이터 분석", "스마트 제조 AI", "SDV 플랫폼", "AI-SDLC 엔지니어링"],
+    keywords: ["AI에이전트", "디지털전환", "자동화", "스마트제조", "엔터프라이즈AI"],
+    cat: 2,
+    newsCount: 67,
+    featured: true,
+    promoContent: "자동차·모빌리티 AI 전환의 최전선을 단 하루 만에 압축적으로 경험할 수 있습니다. SDV와 스마트 제조 현장의 실제 AI 도입 사례를 통해 우리 팀의 마케팅 전략에 바로 활용 가능한 인사이트를 얻어가세요. 수원 당일 참석이 가능해 부담 없이 참여할 수 있는 최적의 행사입니다.",
+    highlights: ["SDV·자율주행 AI 최신 기술 트렌드 집중 파악", "스마트 제조 AI 도입 실제 ROI 사례 공유", "수원컨벤션센터 당일 참석 — 이동 부담 최소화"],
+    faq: {
+      cost: "무료 (사전등록 필수)",
+      costNote: "사전등록 마감 후 현장 등록 불가 가능성 있음",
+      preRegDeadline: "2026-06-30",
+      onlineAvailable: false,
+      onlineNote: "현장 참석만 가능",
+      speakers: ["자동차·SDV 분야 전문가 (발표자 TBA)"],
+      speakerNote: "공식 사이트에서 연사 업데이트 예정"
+    }
+  },
+  {
+    id: 2,
+    name: "ICML 2026 (International Conference on Machine Learning)",
+    nameShort: "ICML 2026",
+    start: "2026-07-06",
+    end:   "2026-07-11",
+    location: "서울 COEX",
+    url: "https://icml.cc/",
+    description: "NeurIPS, ICLR과 함께 세계 3대 머신러닝 학회로 평가받는 최고 권위 국제 학술대회. 2026년 서울 개최로 국내 AI 생태계에 역대급 기회. 머신러닝 이론, 대규모 모델 학습, 최적화 기법, 컴퓨터 비전, 로보틱스 등 AI 전반의 최신 연구 발표. 7/6 Expo·Tutorial Day → 7/7~9 메인 컨퍼런스 → 7/10~11 워크샵.",
+    sessions: ["대규모 언어 모델 (LLM)", "AI 최적화 기법", "컴퓨터 비전", "로보틱스 AI", "생성형 AI 연구", "AI 안전성·거버넌스"],
+    keywords: ["머신러닝", "LLM", "생성형AI", "AI거버넌스"],
+    cat: 0,
+    newsCount: 412,
+    featured: true,
+    promoContent: "세계 3대 AI 학회가 서울에서 열리는 10년에 한 번 오기 어려운 기회입니다. 글로벌 AI 연구의 최첨단 트렌드를 국내에서 직접 경험하고, 전 세계 AI 연구자·기업과 네트워킹할 수 있습니다. AI/AX 역량 강화를 목표로 하는 임직원이라면 반드시 참석을 권장합니다.",
+    highlights: ["세계 3대 AI 학회 — 서울 개최 역대 최초 (10년 만의 기회)", "최신 LLM·생성형AI 연구 동향 가장 빠르게 파악", "글로벌 AI 연구자·빅테크 기업과 직접 네트워킹"],
+    faq: {
+      cost: "유료 (일반 약 $800, 학생 약 $400 내외)",
+      costNote: "얼리버드·소속 기관 지원 가능. 공식 사이트 최신 정보 확인 필요",
+      preRegDeadline: "2026-06-15",
+      onlineAvailable: true,
+      onlineNote: "일부 세션 온라인 스트리밍 제공 예정 (워크샵 제외)",
+      speakers: ["딥마인드·오픈AI·메타AI 등 글로벌 연구자 (확정 TBA)"],
+      speakerNote: "세계 최고 수준 AI 연구자 다수 참여 예정"
+    }
+  },
+  {
+    id: 3,
+    name: "AI Summit Seoul & EXPO 2026",
+    nameShort: "AI Summit Seoul",
+    start: "2026-08-19",
+    end:   "2026-08-21",
+    location: "서울 COEX 그랜드볼룸 & B홀",
+    url: "https://www.aisummit.co.kr/",
+    description: "2018년부터 이어온 국내 대표 AI 비즈니스 컨퍼런스로, 올해 9주년. 글로벌 기업·공공기관·연구기관·학계 전문가들이 참여해 AI 기술과 산업 적용 사례를 공유. 특히 올해는 AI Agent, Agentic AI, 피지컬 AI, 그리고 제조·금융·헬스케어·유통 등 산업별 AI 융합 전략이 핵심 주제.",
+    sessions: ["AI Agent & Agentic AI", "피지컬 AI (Physical AI)", "산업별 AI 융합 전략", "엔터프라이즈 AI 전환 사례", "AI 인프라 운영"],
+    keywords: ["AI에이전트", "생성형AI", "피지컬AI", "엔터프라이즈AI", "디지털전환"],
+    cat: 1,
+    newsCount: 234,
+    featured: true,
+    promoContent: "국내 최대 AI 비즈니스 컨퍼런스에서 산업 전반의 AI 실전 사례와 최신 전략을 한눈에 파악하세요. AI 에이전트부터 피지컬 AI까지 우리 팀의 마케팅 전략과 직결되는 핵심 인사이트를 3일간 압축해서 경험할 수 있습니다. 마케팅운영팀 전원의 참석을 강력 권장합니다.",
+    highlights: ["국내외 AI 리더 100+ 연사 — 최대 규모 라인업", "제조·금융·헬스케어 등 산업별 AX 전환 성공 사례", "AI Agent·Agentic AI 최신 실무 활용법 집중 습득"],
+    faq: {
+      cost: "유료 (얼리버드 약 30~50만원대)",
+      costNote: "기업 단체 등록 시 추가 할인 적용. 공식 사이트 확인",
+      preRegDeadline: "2026-08-01",
+      onlineAvailable: false,
+      onlineNote: "현장 참석 중심 (일부 세션 사후 영상 제공 예정)",
+      speakers: ["국내외 AI 리더 100+ (확정 연사 TBA)"],
+      speakerNote: "빅테크·스타트업·공공기관 리더 참여 예정"
+    }
+  },
+  {
+    id: 4,
+    name: "AI FESTA 2026",
+    nameShort: "AI FESTA 26",
+    start: "2026-10-06",
+    end:   "2026-10-08",
+    location: "서울 COEX C홀",
+    url: "https://www.aifesta.kr/",
+    description: "공기처럼 스며든 AI가 실제 산업과 사회에서 어떻게 작동하고, 어떤 성과와 변화를 만들어내는지 현장에서 확인하는 자리. 국내 AI 생태계의 대표 축제형 컨퍼런스.",
+    sessions: ["AI 적용 성공 사례", "스타트업 AI 혁신", "산업·사회 AI 전환"],
+    keywords: ["생성형AI", "AI에이전트", "디지털전환"],
+    cat: 1,
+    newsCount: 145,
+    featured: true,
+    promoContent: "AI가 실제 비즈니스에서 만들어내는 변화를 축제처럼 체험하는 자리입니다. 국내 AI 스타트업부터 대기업까지 다양한 성공 사례를 통해 우리 팀 업무에 바로 적용 가능한 아이디어를 발굴하세요. 참가 비용 대비 실무 활용도가 매우 높은 행사로 추천합니다.",
+    highlights: ["국내 AI 스타트업 혁신 사례 한자리 집중 공개", "산업·사회 전반 AI 전환 최신 트렌드 파악", "참가비 대비 실무 활용도 최상위 — 비용 효율적"],
+    faq: {
+      cost: "무료~유료 (세션별 상이, 일부 무료 공개)",
+      costNote: "사전등록 시 무료 입장 가능 세션 있음. 공식 사이트 확인",
+      preRegDeadline: "2026-09-30",
+      onlineAvailable: true,
+      onlineNote: "일부 세션 온라인 중계 예정",
+      speakers: ["AI 스타트업·기업 대표 중심 (연사 TBA)"],
+      speakerNote: "공식 사이트에서 연사 업데이트 예정"
+    }
+  },
+  {
+    id: 5,
+    name: "산업AI EXPO 2026",
+    nameShort: "산업AI EXPO",
+    start: "2026-10-21",
+    end:   "2026-10-23",
+    location: "일산 킨텍스 제1전시장",
+    url: "https://industrialaiexpo.or.kr/",
+    description: "한국산업지능화협회(KOIIA) 주최. 제조·물류·에너지 등 산업 전반의 AX(AI Transformation)를 주제로, 실제 검증된 AI 활용 사례와 업종별 특화 기술 공유.",
+    sessions: ["제조 AI 자동화", "물류 AI 최적화", "AI 기반 예측 분석", "스마트 에너지"],
+    keywords: ["자동화", "스마트제조", "엔터프라이즈AI", "디지털전환"],
+    cat: 2,
+    newsCount: 98,
+    featured: true,
+    promoContent: "제조·물류·에너지 현장에서 실제로 검증된 AI 솔루션을 직접 눈으로 확인하고 체험하세요. 고객사의 AI 도입 전략 수립과 마케팅 제안서 작성에 즉시 활용 가능한 실제 ROI 데이터와 사례를 확보할 수 있습니다. 산업 AX를 다루는 B2B 마케팅 담당자에게 특히 추천합니다.",
+    highlights: ["산업 현장 검증 AI 솔루션 전시 체험 — 실무 인사이트", "업종별 AI 도입 ROI 분석 자료 직접 수집", "공급사·파트너사 네트워킹으로 협업 기회 발굴"],
+    faq: {
+      cost: "무료 (사전등록 필수)",
+      costNote: "현장 등록 가능 여부 별도 확인 필요",
+      preRegDeadline: "행사 당일까지",
+      onlineAvailable: false,
+      onlineNote: "전시·현장 체험 중심, 온라인 참석 없음",
+      speakers: ["제조·물류·에너지 AI 전문가 (연사 TBA)"],
+      speakerNote: "KOIIA 공식 사이트에서 연사 업데이트 예정"
+    }
+  },
+  {
+    id: 6,
+    name: "AIoT Korea Exhibition & Conference 2026",
+    nameShort: "AIoT Korea 2026",
+    start: "2026-11-03",
+    end:   "2026-11-06",
+    location: "서울 COEX",
+    url: "https://www.aiotkorea.or.kr/2026/kor/",
+    description: "AI와 IoT의 융합을 주제로 한 국내 전시·컨퍼런스. AI 기반 예측 분석, 스마트시티 인프라, 산업 자동화, 디지털 트윈, 차세대 통신 기술 등 AIoT 생태계의 핵심 기술 전시.",
+    sessions: ["AI 기반 예측 분석", "스마트시티 인프라", "디지털 트윈", "산업 자동화", "AIoT 플랫폼"],
+    keywords: ["AI에이전트", "자동화", "스마트제조", "엔터프라이즈AI"],
+    cat: 2,
+    newsCount: 76,
+    featured: false,
+    promoContent: "AI와 IoT가 결합해 만들어내는 새로운 산업 혁신을 현장에서 직접 체험하세요. 스마트시티·디지털 트윈·산업 자동화 분야의 최신 기술 동향을 파악하고 AIoT 생태계의 새로운 비즈니스 기회를 발굴할 수 있습니다. 4일간 운영으로 여유 있는 참관이 가능합니다.",
+    highlights: ["AI+IoT 융합 기술 국내 최대 규모 전시", "스마트시티·디지털 트윈 실증 사례 집중 공유", "AIoT 산업 파트너십 구축 — 신규 협업 기회"],
+    faq: {
+      cost: "무료 (전시 사전등록 필수, 컨퍼런스 별도 유료)",
+      costNote: "전시 무료 / 컨퍼런스 세션 별도 등록 필요",
+      preRegDeadline: "행사 당일까지",
+      onlineAvailable: false,
+      onlineNote: "현장 전시·컨퍼런스 중심, 온라인 참석 없음",
+      speakers: ["AIoT·스마트시티 전문가 (연사 TBA)"],
+      speakerNote: "공식 사이트에서 연사 업데이트 예정"
+    }
+  },
+  {
+    id: 7,
+    name: "소프트웨이브 2026",
+    nameShort: "소프트웨이브 2026",
+    start: "2026-12-02",
+    end:   "2026-12-04",
+    location: "서울 COEX A홀",
+    url: "https://k-softwave.com/",
+    description: "국내 주요 IT 기업·산업 관계자·공공기관·바이어들이 참여하는 소프트웨어 비즈니스 플랫폼. AI, 클라우드, 데이터, 보안, 엔터프라이즈 소프트웨어 분야의 최신 기술과 솔루션 소개.",
+    sessions: ["엔터프라이즈 AI 솔루션", "클라우드 AI", "AI 보안·거버넌스", "데이터 플랫폼"],
+    keywords: ["엔터프라이즈AI", "AI거버넌스", "LLM", "생성형AI"],
+    cat: 1,
+    newsCount: 89,
+    featured: false,
+    promoContent: "연말 국내 최대 소프트웨어 비즈니스 플랫폼에서 AI 솔루션의 현재와 미래를 한눈에 비교하세요. 엔터프라이즈 AI·클라우드·보안 분야의 최신 솔루션을 한 자리에서 비교 검토하고 내년 AI/AX 전략 수립에 직접 활용하세요. 연간 최후 행사로 1년을 정리하고 다음 해를 준비하는 자리입니다.",
+    highlights: ["국내 주요 IT·AI 기업 솔루션 한 자리 집중 비교", "엔터프라이즈AI·AI 거버넌스 실무 도입 사례", "연간 AI/AX 전략 수립을 위한 최종 인사이트"],
+    faq: {
+      cost: "무료 (사전등록 필수)",
+      costNote: "사전등록 마감 후 현장 접수 가능 여부 확인 필요",
+      preRegDeadline: "2026-11-25",
+      onlineAvailable: false,
+      onlineNote: "현장 참석 전용 (일부 세션 사후 자료 제공)",
+      speakers: ["국내 IT·AI 기업 CEO·CTO 다수 (확정 TBA)"],
+      speakerNote: "국내 소프트웨어·AI 기업 리더 중심"
+    }
+  },
+  {
+    id: 8,
+    name: "AIED 2026 (Festival of Learning 2026)",
+    nameShort: "AIED 2026",
+    start: "2026-06-27",
+    end:   "2026-07-03",
+    location: "서울 COEX",
+    url: "https://www.aied-conference.org/2026",
+    description: "AI 교육 분야 세계 최고 권위 학술대회 AIED 2026이 서울 코엑스에서 개최됩니다. 'From Tools to Teammates: Human-AI Synergy for Augmented Learning'을 주제로 생성형 AI·에이전트 기반 교육 혁신, 인간-AI 협업 모델, AI 튜터링 시스템 등 교육 분야 최전선 연구를 다룹니다. EDM·L@S와 함께 Festival of Learning 2026으로 공동 개최되며, 총 1,241편 투고 중 143편 풀페이퍼 선정.",
+    sessions: ["생성형 AI 교육 적용", "인간-AI 협업 학습 모델", "AI 튜터링 시스템", "교육 데이터 마이닝", "LLM 기반 맞춤형 교육", "AI 리터러시 정책"],
+    keywords: ["생성형AI", "LLM", "AI에이전트", "AI거버넌스"],
+    cat: 0,
+    newsCount: 185,
+    featured: true,
+    promoContent: "AI가 '도구'에서 '팀원'으로 진화하는 패러다임을 교육 현장에서 먼저 확인하세요. 생성형 AI·에이전트 기술이 실제 학습·업무 현장에 어떻게 통합되는지 글로벌 연구자들의 최신 성과를 직접 만날 수 있는 기회입니다. 서울 COEX에서 열리는 글로벌 축제에 마케팅운영팀의 AI/AX 역량 강화를 이어가세요.",
+    highlights: ["세계 AI 교육 연구 최전선 — 1,241편 중 143편 선별 발표", "생성형 AI·에이전트 기반 업무 혁신 인사이트 직접 수집", "글로벌 AI 연구자·에드테크 기업 네트워킹 기회"],
+    faq: {
+      cost: "유료 (일반 등록 기준, 공식 사이트 확인)",
+      costNote: "학생/얼리버드 할인 적용 가능",
+      preRegDeadline: "2026-06-20",
+      onlineAvailable: true,
+      onlineNote: "일부 세션 온라인 스트리밍 제공",
+      speakers: ["전 세계 AI·교육 연구자 다수 참여"],
+      speakerNote: "Springer 논문집 발행 — 최고 수준 학술 발표"
+    }
+  },
+];
+
+// =============================================
+// STATE
+// =============================================
+let activeKeyword = null;
+let activeCat = null;
+let searchQuery = '';
+let reminders = {};
+let editEventId = null;
+let viewMode = 'calendar'; // 'calendar' | 'list'
+let currentMonthOffset = 0; // 0=Jul(7월), 1=Aug(8월), ..., 5=Dec(12월)
+const BASE_YEAR = 2026;
+const BASE_MONTH = 6; // July (0-indexed)
+const MONTHS_TO_SHOW = 1; // 월 탭 클릭 시 해당 월 1개만 표시
+const MAX_MONTH_OFFSET = 5; // Jul(0)~Dec(5)
+
+// =============================================
+// UTILS
+// =============================================
+function parseDate(s) {
+  const [y,m,d] = s.split('-').map(Number);
+  return new Date(y, m-1, d);
+}
+function formatDate(s) {
+  const d = parseDate(s);
+  return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`;
+}
+function formatDateRange(start, end) {
+  if (start === end) return formatDate(start);
+  const s = parseDate(start), e = parseDate(end);
+  if (s.getMonth() === e.getMonth()) {
+    return `${s.getFullYear()}년 ${s.getMonth()+1}월 ${s.getDate()}일 ~ ${e.getDate()}일`;
+  }
+  return `${formatDate(start)} ~ ${formatDate(end)}`;
+}
+function getDaysUntil(dateStr) {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const d = parseDate(dateStr);
+  return Math.ceil((d - today) / (1000 * 60 * 60 * 24));
+}
+// 행사 상태: 예정(D-n) / 진행 중 / 종료
+function getEventStatus(ev) {
+  const ds = getDaysUntil(ev.start);
+  const de = getDaysUntil(ev.end);
+  if (ds > 0)  return { type: 'upcoming', label: `D-${ds}`, days: ds };
+  if (de >= 0) return { type: 'ongoing',  label: '진행 중', days: ds };
+  return { type: 'ended', label: '종료', days: ds };
+}
+
+// =============================================
+// FILTER + SEARCH LOGIC
+// =============================================
+function getFilteredEvents() {
+  const q = searchQuery.trim().toLowerCase();
+  return EVENTS.filter(e => {
+    if (activeKeyword && !e.keywords.includes(activeKeyword)) return false;
+    if (activeCat !== null && e.cat !== activeCat) return false;
+    if (q) {
+      const haystack = [e.name, e.nameShort, e.location, e.description, ...e.keywords, ...e.sessions].join(' ').toLowerCase();
+      if (!haystack.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function filterByKeyword(el, kw) {
+  activeCat = null;
+  searchQuery = '';
+  document.getElementById('searchInput').value = '';
+  if (activeKeyword === kw) {
+    activeKeyword = null;
+    document.querySelectorAll('.keyword-chip').forEach(c => c.classList.remove('active'));
+  } else {
+    activeKeyword = kw;
+    document.querySelectorAll('.keyword-chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+  }
+  renderAll();
+}
+
+function filterByCat(cat) {
+  activeKeyword = null;
+  searchQuery = '';
+  document.getElementById('searchInput').value = '';
+  document.querySelectorAll('.keyword-chip').forEach(c => c.classList.remove('active'));
+  activeCat = (activeCat === cat) ? null : cat;
+  renderAll();
+}
+
+function resetFilter() {
+  activeKeyword = null;
+  activeCat = null;
+  searchQuery = '';
+  document.getElementById('searchInput').value = '';
+  document.querySelectorAll('.keyword-chip').forEach(c => c.classList.remove('active'));
+  renderAll();
+}
+
+function onSearch(val) {
+  searchQuery = val;
+  activeKeyword = null;
+  activeCat = null;
+  document.querySelectorAll('.keyword-chip').forEach(c => c.classList.remove('active'));
+  renderAll();
+}
+
+function clearSearch() {
+  resetFilter();
+}
+
+// =============================================
+// CALENDAR NAVIGATION
+// =============================================
+const MONTHS = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+const DOWS = ['일','월','화','수','목','금','토'];
+
+function jumpToMonth(offset) {
+  if (offset < 0 || offset > MAX_MONTH_OFFSET) return;
+  currentMonthOffset = offset;
+  renderCalendars();
+  updateNavBar();
+}
+
+function updateNavBar() {
+  for (let i = 0; i <= MAX_MONTH_OFFSET; i++) {
+    const tab = document.getElementById('calTab' + i);
+    if (tab) tab.classList.toggle('active', i === currentMonthOffset);
+  }
+  const group = document.getElementById('monthTabsGroup');
+  if (group) group.style.display = viewMode === 'list' ? 'none' : 'flex';
+  const calBtn = document.getElementById('viewCalBtn');
+  const listBtn = document.getElementById('viewListBtn');
+  if (calBtn)  calBtn.classList.toggle('active', viewMode === 'calendar');
+  if (listBtn) listBtn.classList.toggle('active', viewMode === 'list');
+}
+
+function setViewMode(mode) {
+  viewMode = mode;
+  renderAll();
+}
+
+// =============================================
+// 리스트 뷰 렌더링 (시간순 · 상태 배지)
+// =============================================
+function renderListView() {
+  const container = document.getElementById('calendarContainer');
+  const filtered = getFilteredEvents().sort((a,b) => parseDate(a.start) - parseDate(b.start));
+  const hasFilter = !!(activeKeyword || activeCat !== null || searchQuery.trim());
+
+  const active = filtered.filter(e => getEventStatus(e).type !== 'ended');
+  const ended  = filtered.filter(e => getEventStatus(e).type === 'ended');
+
+  const row = ev => {
+    const st = getEventStatus(ev);
+    const [bg, fg] = CAT_COLORS[ev.cat].split(',');
+    const s = parseDate(ev.start);
+    return `<div class="list-event ${st.type}" onclick="openModal(${ev.id})">
+      <div class="list-date">
+        <div class="list-date-month">${s.getMonth()+1}월</div>
+        <div class="list-date-day">${s.getDate()}</div>
+      </div>
+      <div class="list-info">
+        <div class="list-name">${ev.name} <span class="list-cat" style="background:${bg};color:${fg}">${CAT_NAMES[ev.cat]}</span></div>
+        <div class="list-meta">📅 ${formatDateRange(ev.start, ev.end)} &nbsp;·&nbsp; 📍 ${ev.location}</div>
+        <div class="list-kws">${ev.keywords.map(k => `<span class="list-kw">${k}</span>`).join('')}</div>
+      </div>
+      <span class="status-pill ${st.type}">${st.label}</span>
+    </div>`;
+  };
+
+  container.innerHTML = `<div class="list-view">` +
+    active.map(row).join('') +
+    (ended.length ? `<div class="list-divider">종료된 행사 (${ended.length})</div>` + ended.map(row).join('') : '') +
+    `</div>`;
+
+  const noMsg = document.getElementById('noEventsMsg');
+  noMsg.classList.toggle('show', filtered.length === 0 && hasFilter);
+
+  const badge = document.getElementById('searchResultBadge');
+  if (searchQuery.trim()) {
+    badge.textContent = `🔍 "${searchQuery}" 검색 결과: ${filtered.length}개 행사`;
+    badge.classList.add('show');
+  } else {
+    badge.classList.remove('show');
+  }
+}
+
+// =============================================
+// CALENDAR RENDERING
+// =============================================
+function renderCalendars() {
+  const container = document.getElementById('calendarContainer');
+  container.innerHTML = '';
+  const filtered = getFilteredEvents();
+  const filteredIds = new Set(filtered.map(e => e.id));
+  const hasFilter = !!(activeKeyword || activeCat !== null || searchQuery.trim());
+
+  for (let i = 0; i < MONTHS_TO_SHOW; i++) {
+    const offset = currentMonthOffset + i;
+    const d = new Date(BASE_YEAR, BASE_MONTH + offset, 1);
+    const year = d.getFullYear();
+    const month = d.getMonth();
+
+    const card = document.createElement('div');
+    card.className = 'cal-card';
+
+    card.innerHTML = `
+      <div class="cal-header">
+        <div class="cal-month">📅 ${year}년 ${MONTHS[month]}</div>
+      </div>
+    `;
+
+    const grid = document.createElement('div');
+    grid.className = 'cal-grid';
+
+    DOWS.forEach(dow => {
+      const el = document.createElement('div');
+      el.className = 'cal-dow';
+      el.textContent = dow;
+      grid.appendChild(el);
+    });
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const daysInPrev = new Date(year, month, 0).getDate();
+
+    for (let i = firstDay - 1; i >= 0; i--) {
+      const el = document.createElement('div');
+      el.className = 'cal-day other-month';
+      el.innerHTML = `<span class="cal-day-num">${daysInPrev - i}</span>`;
+      grid.appendChild(el);
+    }
+
+    const today = new Date(); today.setHours(0,0,0,0);
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const date = new Date(year, month, day);
+      const dow = date.getDay();
+
+      const el = document.createElement('div');
+      let cls = 'cal-day';
+      if (date.getTime() === today.getTime()) cls += ' today';
+      if (dow === 0) cls += ' sun';
+      if (dow === 6) cls += ' sat';
+      el.className = cls;
+
+      el.innerHTML = `<span class="cal-day-num">${day}</span>`;
+
+      EVENTS.forEach(ev => {
+        const s = parseDate(ev.start), e = parseDate(ev.end);
+        if (date >= s && date <= e) {
+          const pill = document.createElement('span');
+          const isDim = hasFilter && !filteredIds.has(ev.id);
+          pill.className = `event-pill cat-${ev.cat}${isDim ? ' dim' : ''}`;
+          const isStart = date.getTime() === s.getTime();
+          pill.textContent = isStart ? ev.nameShort : '↳ ' + ev.nameShort;
+          pill.title = ev.name;
+          pill.onclick = (e) => { e.stopPropagation(); openModal(ev.id); };
+          el.appendChild(pill);
+        }
+      });
+
+      grid.appendChild(el);
+    }
+
+    const totalCells = firstDay + daysInMonth;
+    const remaining = totalCells % 7 === 0 ? 0 : 7 - (totalCells % 7);
+    for (let i = 1; i <= remaining; i++) {
+      const el = document.createElement('div');
+      el.className = 'cal-day other-month';
+      el.innerHTML = `<span class="cal-day-num">${i}</span>`;
+      grid.appendChild(el);
+    }
+
+    card.appendChild(grid);
+    container.appendChild(card);
+  }
+
+  const noMsg = document.getElementById('noEventsMsg');
+  if (filtered.length === 0 && hasFilter) {
+    noMsg.classList.add('show');
+  } else {
+    noMsg.classList.remove('show');
+  }
+
+  // 검색 결과 배지
+  const badge = document.getElementById('searchResultBadge');
+  if (searchQuery.trim()) {
+    badge.textContent = `🔍 "${searchQuery}" 검색 결과: ${filtered.length}개 행사`;
+    badge.classList.add('show');
+  } else {
+    badge.classList.remove('show');
+  }
+}
+
+// =============================================
+// FEATURED LIST
+// =============================================
+function renderFeatured() {
+  // 종료된 행사는 하단으로, 나머지는 뉴스 노출 수 기준 정렬
+  const sorted = [...EVENTS].sort((a,b) => {
+    const ea = getEventStatus(a).type === 'ended' ? 1 : 0;
+    const eb = getEventStatus(b).type === 'ended' ? 1 : 0;
+    if (ea !== eb) return ea - eb;
+    return b.newsCount - a.newsCount;
+  }).slice(0, 10);
+  const el = document.getElementById('featuredList');
+  el.innerHTML = sorted.map((ev, i) => {
+    const st = getEventStatus(ev);
+    const stTag = st.type === 'upcoming'
+      ? `<span style="color:#4F46E5;font-weight:700">${st.label}</span>`
+      : st.type === 'ongoing'
+        ? `<span style="color:#059669;font-weight:700">진행 중</span>`
+        : `<span style="color:#9CA3AF">종료</span>`;
+    return `
+    <div class="featured-event" onclick="openModal(${ev.id})" ${st.type==='ended' ? 'style="opacity:0.55"' : ''}>
+      <div class="featured-rank ${i===0?'rank-1':i===1?'rank-2':i===2?'rank-3':'rank-other'}">${i+1}</div>
+      <div class="featured-info">
+        <div class="featured-name">${ev.nameShort}</div>
+        <div class="featured-meta">
+          📍 ${ev.location.split(' ')[0]}
+          · ${stTag}
+          <span class="news-badge">📰 뉴스 ${ev.newsCount}+</span>
+        </div>
+      </div>
+    </div>
+  `}).join('');
+}
+
+// =============================================
+// REMINDERS
+// =============================================
+function updateReminderList() {
+  const el = document.getElementById('reminderList');
+  const ids = Object.keys(reminders).map(Number);
+  document.getElementById('statReminders').textContent = ids.length;
+
+  if (ids.length === 0) {
+    el.innerHTML = '<div class="reminder-empty">설정된 알림이 없습니다<br>행사를 클릭해 알림을 추가하세요</div>';
+    return;
+  }
+
+  el.innerHTML = ids.map(id => {
+    const ev = EVENTS.find(e => e.id === id);
+    if (!ev) return '';
+    const alertDate = new Date(parseDate(ev.start).getTime() - 7 * 24 * 60 * 60 * 1000);
+    const alertStr = `${alertDate.getFullYear()}.${String(alertDate.getMonth()+1).padStart(2,'0')}.${String(alertDate.getDate()).padStart(2,'0')}`;
+    return `
+    <div class="reminder-item">
+      <div>
+        <div class="reminder-item-name">${ev.nameShort}</div>
+        <div class="reminder-item-date">⏰ 알림: ${alertStr} | 🗓 시작: ${ev.start.slice(5).replace('-','/')}</div>
+      </div>
+      <button class="reminder-remove" onclick="removeReminder(${id})">해제</button>
+    </div>
+  `}).join('');
+
+}
+
+// 시작 임박(7일 이내)·진행 중 행사 자동 배너 — 알림 설정 여부와 무관하게 노출
+function updateUpcomingBanner() {
+  const soon = EVENTS.filter(ev => {
+    const st = getEventStatus(ev);
+    return st.type === 'ongoing' || (st.type === 'upcoming' && st.days <= 7);
+  }).sort((a,b) => parseDate(a.start) - parseDate(b.start));
+
+  const banner = document.getElementById('alertBanner');
+  if (!soon.length) { banner.classList.remove('show'); return; }
+
+  const parts = soon.map(ev => {
+    const st = getEventStatus(ev);
+    const mark = reminders[ev.id] ? '🔔 ' : '';
+    return `${mark}<strong>${ev.nameShort}</strong> (${st.type === 'ongoing' ? '진행 중' : st.label})`;
+  });
+  document.getElementById('alertText').innerHTML =
+    `<strong>⏰ 곧 시작!</strong> ${parts.join(' · ')} — 지금 참가 신청을 확인하세요.`;
+  banner.classList.add('show');
+}
+
+function addReminder(id) {
+  reminders[id] = true;
+  updateReminderList();
+}
+
+function removeReminder(id) {
+  delete reminders[id];
+  updateReminderList();
+}
+
+// =============================================
+// MODAL
+// =============================================
+const CAT_NAMES = ['글로벌 학술 컨퍼런스','AI 비즈니스 엑스포','산업·제조 AX','클라우드·인프라','공공·정책'];
+const CAT_COLORS = ['#EEF2FF,#4338CA', '#ECFEFF,#0E7490', '#F0FDF4,#15803D', '#FFF7ED,#C2410C', '#FDF4FF,#7E22CE'];
+
+function openModal(id) {
+  const ev = EVENTS.find(e => e.id === id);
+  if (!ev) return;
+  const [bg, fg] = CAT_COLORS[ev.cat].split(',');
+  const st = getEventStatus(ev);
+  const isReminded = !!reminders[id];
+
+  // 홍보 콘텐츠 섹션 (있을 때만 렌더링)
+  const promoHtml = ev.promoContent ? `
+    <div class="modal-promo">
+      <div class="modal-promo-title">💡 왜 참가해야 할까요?</div>
+      <div class="modal-promo-text">${ev.promoContent}</div>
+      <div class="modal-highlights">
+        ${(ev.highlights || []).map(h => `<div class="modal-highlight-item">${h}</div>`).join('')}
+      </div>
+    </div>
+  ` : '';
+
+  document.getElementById('modalContent').innerHTML = `
+    <div>
+      <div class="modal-tag" style="background:${bg};color:${fg}">${CAT_NAMES[ev.cat]}</div>
+      <div class="modal-name">${ev.name}</div>
+      <div class="modal-date">
+        📅 ${formatDateRange(ev.start, ev.end)}
+        &nbsp;|&nbsp; 📍 ${ev.location}
+        &nbsp;|&nbsp; <span style="color:${st.type === 'upcoming' ? '#4F46E5' : st.type === 'ongoing' ? '#059669' : '#64748B'};font-weight:700">
+          ${st.label}
+        </span>
+      </div>
+      <div class="modal-desc">${ev.description}</div>
+      <div class="modal-sessions">
+        <div class="modal-sessions-title">📋 주요 세션</div>
+        ${ev.sessions.map(s => `<span class="session-tag">• ${s}</span>`).join('')}
+      </div>
+      <div class="modal-keywords">
+        <div class="modal-sessions-title">🏷 관련 키워드</div>
+        ${ev.keywords.map(k => `<span class="modal-kw-tag">${k}</span>`).join('')}
+      </div>
+      ${promoHtml}
+      <div class="modal-actions">
+        <a href="${ev.url}" target="_blank" class="btn-primary">🔗 공식 홈페이지 방문</a>
+        <button class="btn-secondary${isReminded ? ' reminded' : ''}" id="modalReminderBtn"
+          onclick="toggleReminder(${id})">
+          ${isReminded ? '✅ 알림 설정됨' : '🔔 알림 설정'}
+        </button>
+      </div>
+      <div class="modal-actions" style="margin-top:8px">
+        <button class="btn-edit" onclick="closeModal();openEditModal(${id})">✏️ 편집</button>
+        <button class="btn-danger" onclick="deleteEvent(${id})">🗑 삭제</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function toggleReminder(id) {
+  if (reminders[id]) {
+    removeReminder(id);
+    const btn = document.getElementById('modalReminderBtn');
+    if (btn) { btn.textContent = '🔔 알림 설정'; btn.classList.remove('reminded'); }
+  } else {
+    addReminder(id);
+    const btn = document.getElementById('modalReminderBtn');
+    if (btn) { btn.textContent = '✅ 알림 설정됨'; btn.classList.add('reminded'); }
+  }
+  document.getElementById('statReminders').textContent = Object.keys(reminders).length;
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+function closeModalOnBg(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeModal();
+    if (chatOpen) toggleChat();
+  }
+});
+
+// =============================================
+// REGISTRATION & 팀장 검증
+// =============================================
+const VALID_KW  = ['AI에이전트','생성형AI','LLM','디지털전환','머신러닝','자동화','피지컬AI','엔터프라이즈AI','스마트제조','AI거버넌스'];
+const KW_EMOJI  = {'AI에이전트':'🤖','생성형AI':'✨','LLM':'🧠','디지털전환':'🔄','머신러닝':'📊','자동화':'⚙️','피지컬AI':'🦾','엔터프라이즈AI':'🏢','스마트제조':'🏭','AI거버넌스':'⚖️'};
+const METRO_KW  = ['서울','경기','인천','coex','코엑스','킨텍스','kintex','수원','일산','고양','강남','잠실','송파','광화문','여의도','마포','강서','강동','용산','종로','성수','동대문','삼성','삼성동','논현','양재','판교','분당','수지','의왕'];
+
+function openRegModal() {
+  editEventId = null;
+  document.getElementById('regOverlay').classList.add('open');
+  initRegForm();
+  resetRegForm();
+  document.querySelector('.reg-modal-title').textContent = '새 행사 등록';
+  document.querySelector('.reg-modal-sub').textContent = '정보를 입력하고 등록하세요';
+}
+
+function openEditModal(id) {
+  editEventId = id;
+  document.getElementById('regOverlay').classList.add('open');
+  initRegForm();
+  resetRegForm();
+  prefillRegForm(id);
+  document.querySelector('.reg-modal-title').textContent = '행사 편집';
+  document.querySelector('.reg-modal-sub').textContent = '정보를 수정하고 업데이트하세요';
+}
+
+function prefillRegForm(id) {
+  const ev = EVENTS.find(e => e.id === id);
+  if (!ev) return;
+  document.getElementById('rName').value = ev.name;
+  document.getElementById('rNameShort').value = ev.nameShort;
+  document.getElementById('rStart').value = ev.start;
+  document.getElementById('rEnd').value = ev.end;
+  document.getElementById('rLocation').value = ev.location;
+  document.getElementById('rCat').value = ev.cat;
+  document.getElementById('rUrl').value = ev.url;
+  document.getElementById('rDesc').value = ev.description;
+  document.getElementById('descCount').textContent = ev.description.length + '자';
+  const newsEl = document.getElementById('rNews');
+  if (newsEl) newsEl.value = ev.newsCount || '';
+
+  const sessionList = document.getElementById('sessionList');
+  sessionList.innerHTML = '';
+  const sessions = ev.sessions.length ? ev.sessions : [''];
+  sessions.forEach(s => {
+    const item = document.createElement('div');
+    item.className = 'session-item';
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.value = s;
+    input.placeholder = '세션명을 입력하세요';
+    const btn = document.createElement('button');
+    btn.className = 'session-del';
+    btn.textContent = '✕';
+    btn.onclick = function() { delSession(this); };
+    item.appendChild(input);
+    item.appendChild(btn);
+    sessionList.appendChild(item);
+  });
+
+  document.querySelectorAll('#kwGrid .kw-check-label').forEach(label => {
+    const cb = label.querySelector('input');
+    const checked = ev.keywords.includes(cb.value);
+    cb.checked = checked;
+    label.classList.toggle('checked', checked);
+  });
+}
+
+function closeRegModal() {
+  document.getElementById('regOverlay').classList.remove('open');
+  editEventId = null;
+  setTimeout(resetRegForm, 300);
+}
+
+function closeRegOnBg(e) {
+  if (e.target === document.getElementById('regOverlay')) closeRegModal();
+}
+
+function resetRegForm() {
+  ['rName','rNameShort','rStart','rEnd','rLocation','rUrl','rOrgs','rNews'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  const cat = document.getElementById('rCat');
+  if (cat) cat.value = '';
+  const desc = document.getElementById('rDesc');
+  if (desc) desc.value = '';
+  document.getElementById('descCount').textContent = '0자';
+  document.getElementById('sessionList').innerHTML = `<div class="session-item"><input type="text" placeholder="세션명을 입력하세요"><button class="session-del" onclick="delSession(this)">✕</button></div>`;
+  document.querySelectorAll('#kwGrid .kw-check-label').forEach(l => { l.querySelector('input').checked = false; l.classList.remove('checked'); });
+  setRegStep(1);
+}
+
+function initRegForm() {
+  // 날짜 입력 최소값을 오늘로 동적 설정
+  const todayISO = new Date().toISOString().slice(0, 10);
+  ['rStart', 'rEnd'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.min = todayISO;
+  });
+  const grid = document.getElementById('kwGrid');
+  if (grid.children.length) return; // 이미 초기화됨
+  grid.innerHTML = VALID_KW.map(kw =>
+    `<label class="kw-check-label" onclick="toggleKW(this)"><input type="checkbox" value="${kw}">${KW_EMOJI[kw]||''} ${kw}</label>`
+  ).join('');
+  document.getElementById('rDesc').addEventListener('input', function() {
+    document.getElementById('descCount').textContent = this.value.length + '자';
+  });
+}
+
+function toggleKW(label) {
+  const cb = label.querySelector('input');
+  setTimeout(() => label.classList.toggle('checked', cb.checked), 0);
+}
+
+function setRegStep(n) {
+  document.getElementById('regFormSection').style.display    = n === 1 ? 'block' : 'none';
+  document.getElementById('regSuccessSection').style.display = n === 3 ? 'block' : 'none';
+  const step1El = document.getElementById('rstep1');
+  const step3El = document.getElementById('rstep3');
+  if (step1El) { step1El.classList.toggle('active', n === 1); step1El.classList.toggle('done', n > 1); }
+  if (step3El) { step3El.classList.toggle('active', n === 3); step3El.classList.toggle('done', false); }
+}
+
+function addSession() {
+  const list = document.getElementById('sessionList');
+  const item = document.createElement('div');
+  item.className = 'session-item';
+  item.innerHTML = `<input type="text" placeholder="세션명을 입력하세요"><button class="session-del" onclick="delSession(this)">✕</button>`;
+  list.appendChild(item);
+}
+
+function delSession(btn) {
+  if (document.getElementById('sessionList').children.length <= 1) return;
+  btn.parentElement.remove();
+}
+
+function getRegFormData() {
+  const sessions = [...document.querySelectorAll('#sessionList input')].map(i => i.value.trim()).filter(Boolean);
+  const keywords = [...document.querySelectorAll('#kwGrid input:checked')].map(i => i.value);
+  return {
+    name:        document.getElementById('rName').value.trim(),
+    nameShort:   document.getElementById('rNameShort').value.trim(),
+    start:       document.getElementById('rStart').value,
+    end:         document.getElementById('rEnd').value,
+    location:    document.getElementById('rLocation').value.trim(),
+    cat:         document.getElementById('rCat').value,
+    url:         document.getElementById('rUrl').value.trim(),
+    description: document.getElementById('rDesc').value.trim(),
+    sessions,
+    keywords,
+    orgs:        document.getElementById('rOrgs').value.trim(),
+    newsCount:   parseInt(document.getElementById('rNews').value) || 50,
+  };
+}
+
+function runManagerValidation(d) {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const checks = [];
+
+  function req(status, title, msg) { checks.push({ status, title, msg, required: true }); }
+  function opt(status, title, msg) { checks.push({ status, title, msg, required: false }); }
+
+  // 1. 행사명
+  if (!d.name)             req('fail', '행사명 누락',         '행사의 공식 명칭을 입력해 주세요.');
+  else if (d.name.length < 5) req('fail', '행사명 너무 짧음', `현재 ${d.name.length}자 — 최소 5자 이상 입력해 주세요.`);
+  else                     req('pass', '행사명 확인됨',       `"${d.name}" — 정상 입력됐습니다.`);
+
+  // 2. 짧은 이름
+  if (!d.nameShort)         req('fail', '짧은 이름 누락',       '캘린더 표시용 짧은 이름이 필요합니다.');
+  else if (d.nameShort.length > 15) req('fail', '짧은 이름 초과', `${d.nameShort.length}자 → 12자 이내를 권장합니다.`);
+  else                      req('pass', '짧은 이름 확인됨',      `"${d.nameShort}" — 캘린더에 정상 표시됩니다.`);
+
+  // 3. 시작일
+  if (!d.start)             req('fail', '시작일 누락',           '행사 시작일을 선택해 주세요.');
+  else if (new Date(d.start) <= today) req('fail', '과거 날짜 등록 불가', '오늘 이후 날짜를 입력해 주세요.');
+  else                      req('pass', '시작일 확인됨',          `${d.start} — 유효한 미래 날짜입니다.`);
+
+  // 4. 종료일
+  if (!d.end)               req('fail', '종료일 누락',           '행사 종료일을 선택해 주세요.');
+  else if (d.end < d.start) req('fail', '종료일 오류',           `종료일(${d.end})이 시작일(${d.start})보다 이릅니다.`);
+  else                      req('pass', '종료일 확인됨',          `${d.end} — 시작일 이후 유효한 날짜입니다.`);
+
+  // 5. 장소 — 수도권 여부
+  if (!d.location) {
+    req('fail', '장소 누락', '개최 장소를 입력해 주세요.');
+  } else {
+    const loc = d.location.toLowerCase();
+    const isMetro = METRO_KW.some(k => loc.includes(k));
+    if (!isMetro) req('fail', '수도권 외 장소', `"${d.location}" — 현재 등록 기준은 수도권(서울·경기·인천)입니다. 장소를 재확인해 주세요.`);
+    else          req('pass', '장소 확인됨',    `"${d.location}" — 수도권 소재 장소로 확인됐습니다.`);
+  }
+
+  // 6. URL
+  if (!d.url) {
+    req('fail', '공식 URL 누락', '행사 공식 홈페이지 URL을 입력해 주세요.');
+  } else if (!/^https?:\/\/.+\..+/.test(d.url)) {
+    req('fail', 'URL 형식 오류', 'https://로 시작하는 올바른 URL을 입력해 주세요.');
+  } else if (!d.url.startsWith('https://')) {
+    req('pass', 'URL 확인됨 (HTTPS 권장)', `현재 HTTP 사용 중 — 가능하면 HTTPS 주소를 사용해 주세요.`);
+  } else {
+    req('pass', 'URL 확인됨', `"${d.url}" — 보안(HTTPS) URL입니다.`);
+  }
+
+  // 7. 카테고리
+  if (d.cat === '')  req('fail', '카테고리 미선택', '행사 유형에 맞는 카테고리를 선택해 주세요.');
+  else               req('pass', '카테고리 확인됨', `"${CAT_NAMES[parseInt(d.cat)]}" 카테고리로 등록됩니다.`);
+
+  // 8. 설명
+  if (!d.description)            req('fail', '행사 설명 누락',     '행사 내용을 간략히 설명해 주세요.');
+  else if (d.description.length < 50) req('fail', '설명 분량 부족', `현재 ${d.description.length}자 — 임직원 홍보를 위해 최소 50자 이상 작성해 주세요.`);
+  else                           req('pass', '행사 설명 확인됨',    `${d.description.length}자 — 충분한 설명이 입력됐습니다.`);
+
+  // 9. 세션
+  if (!d.sessions.length) req('fail', '세션 정보 없음',    '최소 1개 이상의 주요 세션을 입력해 주세요.');
+  else                     req('pass', '세션 정보 확인됨',  `${d.sessions.length}개 세션: ${d.sessions.slice(0,3).join(' / ')}${d.sessions.length>3?` 외 ${d.sessions.length-3}개`:''}`);
+
+  // 10. 키워드
+  if (!d.keywords.length) req('fail', 'AI/AX 키워드 미선택', '관련 키워드를 1개 이상 선택해 주세요.');
+  else                     req('pass', '키워드 확인됨',        `${d.keywords.length}개 선택: ${d.keywords.join(', ')}`);
+
+  // 11. 참가기업 (선택)
+  if (!d.orgs) opt('warn', '참가기업 미기재', '참가기업 정보가 없으면 임직원 관심도가 낮아질 수 있습니다. 주요 기업·기관 정보를 추가하면 홍보 효과가 높아집니다.');
+  else         opt('pass', '참가기업 확인됨', `"${d.orgs}" — 참가기업 정보가 입력됐습니다.`);
+
+  // 12. 뉴스 노출 수 (선택)
+  if (!d.newsCount || d.newsCount <= 0) opt('warn', '뉴스 노출 수 미입력', '뉴스 노출 수가 없으면 주목도 순위가 최하위로 배정됩니다. 예상 수치를 입력하면 대시보드 노출 순위에 반영됩니다.');
+  else                                  opt('pass', '뉴스 노출 수 확인됨', `${d.newsCount}건 — 주목도 순위에 반영됩니다.`);
+
+  const allReqPass = checks.filter(c => c.required).every(c => c.status === 'pass');
+  return { checks, allReqPass };
+}
+
+function requestValidation() {
+  const data = getRegFormData();
+  setRegStep(2);
+  document.getElementById('vrChecking').style.display = 'block';
+  document.getElementById('vrResults').style.display  = 'none';
+  document.getElementById('btnConfirmReg').style.display = 'none';
+
+  // 팀장 검토 딜레이 효과 (항목 수에 비례)
+  const delay = 1800;
+  setTimeout(() => {
+    const { checks, allReqPass } = runManagerValidation(data);
+
+    document.getElementById('vrChecking').style.display = 'none';
+    document.getElementById('vrResults').style.display  = 'block';
+
+    const passCount = checks.filter(c => c.status === 'pass').length;
+    const failCount = checks.filter(c => c.status === 'fail').length;
+    const warnCount = checks.filter(c => c.status === 'warn').length;
+
+    const verdictCls  = allReqPass ? 'pass' : 'fail';
+    const verdictText = allReqPass ? '✅ 팀장 승인 — 등록 가능합니다' : '❌ 반려 — 필수 항목을 수정해 주세요';
+    const subText     = allReqPass
+      ? `통과 ${passCount}개 · 경고 ${warnCount}개 · 등록 확정 버튼을 눌러 완료하세요`
+      : `필수 항목 미통과 ${failCount}개 · 수정 후 재검증을 요청해 주세요`;
+
+    document.getElementById('vrResults').innerHTML = `
+      <div class="vr-header">
+        <div class="vr-avatar">👔</div>
+        <div style="flex:1">
+          <div class="vr-verdict ${verdictCls}">${verdictText}</div>
+          <div class="vr-sub">${subText}</div>
+          ${allReqPass ? '<div class="vr-sub" style="color:#059669;margin-top:4px">경고 항목은 등록 후 보완을 권장합니다.</div>' : ''}
+        </div>
+      </div>
+      <div class="vr-list">
+        ${checks.map(c => `
+          <div class="vr-item ${c.status}">
+            <div class="vr-icon">${c.status==='pass'?'✅':c.status==='fail'?'❌':'⚠️'}</div>
+            <div>
+              <div class="vr-item-title">${c.title}</div>
+              <div class="vr-item-msg">${c.msg}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+
+    if (allReqPass) {
+      const btn = document.getElementById('btnConfirmReg');
+      btn.style.display = 'block';
+      btn.dataset.payload = JSON.stringify(data);
+    }
+  }, delay);
+}
+
+function submitRegistrationDirect() {
+  const data = getRegFormData();
+  const missing = [];
+  if (!data.name)          missing.push('행사명');
+  if (!data.nameShort)     missing.push('짧은 이름');
+  if (!data.start)         missing.push('시작일');
+  if (!data.end)           missing.push('종료일');
+  if (!data.location)      missing.push('장소');
+  if (data.cat === '')     missing.push('카테고리');
+  if (!data.url)           missing.push('공식 URL');
+  if (!data.description)   missing.push('행사 설명');
+  if (!data.sessions.length) missing.push('주요 세션');
+  if (!data.keywords.length) missing.push('AI/AX 키워드');
+  if (missing.length > 0) {
+    alert('다음 필수 항목을 입력해 주세요:\n' + missing.join(', '));
+    return;
+  }
+  confirmRegistration(data);
+}
+
+function confirmRegistration(data) {
+  if (!data) {
+    const btn = document.getElementById('btnConfirmReg');
+    if (!btn) return;
+    data = JSON.parse(btn.dataset.payload);
+  }
+  const dateRange = data.start === data.end ? data.start : `${data.start} ~ ${data.end}`;
+
+  if (editEventId !== null) {
+    const idx = EVENTS.findIndex(e => e.id === editEventId);
+    if (idx !== -1) {
+      EVENTS[idx] = {
+        ...EVENTS[idx],
+        name:        data.name,
+        nameShort:   data.nameShort,
+        start:       data.start,
+        end:         data.end,
+        location:    data.location,
+        url:         data.url,
+        description: data.description,
+        sessions:    data.sessions,
+        keywords:    data.keywords,
+        cat:         parseInt(data.cat),
+        newsCount:   data.newsCount || 50,
+      };
+    }
+    document.getElementById('regSuccessMsg').innerHTML =
+      `<strong style="color:var(--primary)">${data.name}</strong>이(가) 성공적으로 업데이트됐습니다!<br>
+      📅 ${dateRange} &nbsp;·&nbsp; 📍 ${data.location}<br><br>
+      대시보드에서 변경 사항을 바로 확인할 수 있습니다.`;
+    document.querySelector('.reg-success-title').textContent = '행사 수정 완료!';
+    editEventId = null;
+  } else {
+    const newId = Math.max(...EVENTS.map(e => e.id)) + 1;
+    EVENTS.push({
+      id:          newId,
+      name:        data.name,
+      nameShort:   data.nameShort,
+      start:       data.start,
+      end:         data.end,
+      location:    data.location,
+      url:         data.url,
+      description: data.description,
+      sessions:    data.sessions,
+      keywords:    data.keywords,
+      cat:         parseInt(data.cat),
+      newsCount:   data.newsCount || 50,
+      featured:    false,
+      promoContent: '',
+      highlights:  [],
+    });
+    document.getElementById('regSuccessMsg').innerHTML =
+      `<strong style="color:var(--primary)">${data.name}</strong>이(가) 성공적으로 등록됐습니다!<br>
+      📅 ${dateRange} &nbsp;·&nbsp; 📍 ${data.location}<br><br>
+      대시보드 캘린더·목록에서 바로 확인할 수 있습니다.`;
+    document.querySelector('.reg-success-title').textContent = '행사 등록 완료!';
+  }
+
+  renderAll();
+  setRegStep(3);
+}
+
+function deleteEvent(id) {
+  const ev = EVENTS.find(e => e.id === id);
+  if (!ev) return;
+  document.getElementById('modalContent').innerHTML = `
+    <div style="text-align:center;padding:20px 0">
+      <div style="font-size:48px;margin-bottom:14px">🗑</div>
+      <div style="font-size:17px;font-weight:800;margin-bottom:8px;color:var(--accent-red)">행사 삭제 확인</div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:1.7;margin-bottom:24px">
+        <strong style="color:var(--text)">${ev.name}</strong>을(를)<br>삭제하면 복구할 수 없습니다.
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center">
+        <button class="btn-secondary" onclick="openModal(${id})" style="padding:10px 22px">← 취소</button>
+        <button onclick="confirmDeleteEvent(${id})"
+          style="padding:10px 22px;background:var(--accent-red);color:#fff;border:none;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer">
+          🗑 삭제 확정
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function confirmDeleteEvent(id) {
+  const idx = EVENTS.findIndex(e => e.id === id);
+  if (idx !== -1) EVENTS.splice(idx, 1);
+  renderAll();
+  closeModal();
+}
+
+// =============================================
+// OPENAI API 연동
+// =============================================
+let OPENAI_API_KEY = (typeof OPENAI_CONFIG !== 'undefined' && OPENAI_CONFIG.API_KEY && !OPENAI_CONFIG.API_KEY.startsWith('여기에'))
+  ? OPENAI_CONFIG.API_KEY
+  : (localStorage.getItem('openai_api_key') || '');
+
+function showApiKeyModal() {
+  const modal = document.getElementById('apiKeyModal');
+  modal.style.display = 'flex';
+  const input = document.getElementById('apiKeyInput');
+  if (OPENAI_API_KEY) {
+    input.value = '••••••' + OPENAI_API_KEY.slice(-4);
+    input.dataset.masked = '1';
+  } else {
+    input.value = '';
+    input.dataset.masked = '0';
+  }
+}
+
+function closeApiKeyModal() {
+  document.getElementById('apiKeyModal').style.display = 'none';
+}
+
+function saveApiKey() {
+  const input = document.getElementById('apiKeyInput');
+  const val = input.value.trim();
+  if (input.dataset.masked === '1' && val) {
+    // 마스킹 상태에서 수정 없이 저장 → 기존 키 유지
+  } else {
+    OPENAI_API_KEY = val;
+    if (val) localStorage.setItem('openai_api_key', val);
+    else localStorage.removeItem('openai_api_key');
+  }
+  closeApiKeyModal();
+  updateChatStatus();
+}
+
+function clearApiKey() {
+  OPENAI_API_KEY = '';
+  localStorage.removeItem('openai_api_key');
+  document.getElementById('apiKeyInput').value = '';
+  closeApiKeyModal();
+  updateChatStatus();
+}
+
+function updateChatStatus() {
+  const el = document.querySelector('.chat-header-status');
+  if (!el) return;
+  if (OPENAI_API_KEY) {
+    el.innerHTML = '<div class="chat-status-dot"></div> AI 답변 활성 · 자유롭게 질문하세요';
+  } else {
+    el.innerHTML = '<div class="chat-status-dot" style="background:#F59E0B"></div> 기본 모드 · ⚙️ 눌러 AI 연동';
+  }
+}
+
+function buildEventContext() {
+  return EVENTS.map(e => ({
+    id: e.id,
+    name: e.name,
+    start: e.start,
+    end: e.end,
+    location: e.location,
+    description: e.description,
+    sessions: e.sessions,
+    keywords: e.keywords,
+    newsCount: e.newsCount,
+    cost: e.faq ? e.faq.cost : '미정',
+    onlineAvailable: e.faq ? e.faq.onlineAvailable : false,
+    speakers: e.faq ? e.faq.speakers : []
+  }));
+}
+
+async function callOpenAI(userMessage) {
+  if (!OPENAI_API_KEY) {
+    botSay('AI 답변을 사용하려면 OpenAI API 키가 필요합니다.<br>우측 상단 <strong>⚙️ 버튼</strong>을 눌러 키를 입력해주세요!', () => showQR(QUICK_DEFAULT));
+    return;
+  }
+
+  // 타이핑 인디케이터 즉시 표시
+  const msgs = document.getElementById('chatMessages');
+  const typingRow = document.createElement('div');
+  typingRow.className = 'chat-msg-row';
+  typingRow.id = 'aiTypingRow';
+  typingRow.innerHTML = '<div class="chat-avatar">🤖</div><div class="chat-typing"><span></span><span></span><span></span></div>';
+  msgs.appendChild(typingRow);
+  msgs.scrollTop = msgs.scrollHeight;
+  document.getElementById('quickReplies').innerHTML = '';
+
+  const today = new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' });
+  const systemPrompt = `당신은 마케팅운영팀 전용 AI/AX 행사 도우미입니다.
+오늘 날짜: ${today}
+
+[등록된 행사 데이터]
+${JSON.stringify(buildEventContext(), null, 2)}
+
+[2026년 6월 최신 AI 뉴스]
+- GPT-5.6 Sol 프리뷰 공개: Sol·Terra·Luna 3-tier 아키텍처, ultra 서브에이전트 모드, Terminal-Bench 2.1 SOTA
+- Anthropic Claude Tag 공개: Slack 채널 상주 멀티플레이어 팀메이트 AI, Opus 4.8 기반, 2026-08-03 기존 앱 종료
+- AI시대 전문성 재설계 165P 리포트: 기업 AI 전환 5단계 프레임 + 개인 전문성 재설계 전략 (데이터오븐)
+- Code as Agent Harness 서베이 (UIUC × Meta × Stanford 102P): 코드가 에이전트 실행 근간이라는 패러다임 전환
+- 2026 상반기 AI 5대 트렌드: ① Agentic AI 기업도입률 72% ② Physical AI 도입 58% 급증 ③ AI ROI 증명 본격화 ④ EU AI Act 시행·AI 거버넌스 필수 대응 ⑤ 엔터프라이즈 LLM 자동화 주류화
+
+[응답 규칙]
+- 행사 날짜·장소·비용 등 구체적 정보는 반드시 위 행사 데이터 기반으로 답변
+- AI 뉴스·트렌드 질문은 위 뉴스와 학습 지식을 함께 활용해 분석적으로 답변
+- 한국어로 친근하고 간결하게 답변 (250자 이내 권장)
+- HTML 태그 사용 가능: <strong>, <br> 이모지 활용 권장
+- 모르는 내용은 솔직하게 인정하고 공식 사이트 확인 안내`;
+
+  try {
+    const res = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${OPENAI_API_KEY}`
+      },
+      body: JSON.stringify({
+        model: 'gpt-4o-mini',
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userMessage }
+        ],
+        max_tokens: 600,
+        temperature: 0.7
+      })
+    });
+
+    const data = await res.json();
+    document.getElementById('aiTypingRow')?.remove();
+
+    if (data.choices?.[0]?.message?.content) {
+      const reply = data.choices[0].message.content
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br>');
+      const row = document.createElement('div');
+      row.className = 'chat-msg-row';
+      row.innerHTML = `<div class="chat-avatar">🤖</div><div class="chat-msg bot">${reply}</div>`;
+      msgs.appendChild(row);
+      msgs.scrollTop = msgs.scrollHeight;
+      showQR(QUICK_DEFAULT);
+    } else if (data.error) {
+      const row = document.createElement('div');
+      row.className = 'chat-msg-row';
+      row.innerHTML = `<div class="chat-avatar">🤖</div><div class="chat-msg bot">⚠️ API 오류: <strong>${escHtml(data.error.message || '알 수 없는 오류')}</strong><br>⚙️ 버튼을 눌러 API 키를 확인해 주세요.</div>`;
+      msgs.appendChild(row);
+      msgs.scrollTop = msgs.scrollHeight;
+      showQR(QUICK_DEFAULT);
+    }
+  } catch (err) {
+    document.getElementById('aiTypingRow')?.remove();
+    const row = document.createElement('div');
+    row.className = 'chat-msg-row';
+    row.innerHTML = '<div class="chat-avatar">🤖</div><div class="chat-msg bot">⚠️ 연결 오류가 발생했습니다. 네트워크를 확인해 주세요.</div>';
+    msgs.appendChild(row);
+    msgs.scrollTop = msgs.scrollHeight;
+    showQR(QUICK_DEFAULT);
+  }
+}
+
+// =============================================
+// CHATBOT
+// =============================================
+let chatOpen = false;
+const QUICK_DEFAULT = ['📋 전체 행사 목록', '🌟 추천 행사', '🔜 가장 빠른 행사', '🎯 키워드별 추천', '📅 월별 행사 보기', '📈 AI 트렌드', '🔀 행사 비교', '🗂️ 카테고리별'];
+const QUICK_FAQ = ['💰 참가비 안내', '🌐 온라인 참석 여부', '🎤 주요 연사'];
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  const panel = document.getElementById('chatPanel');
+  const btn = document.getElementById('chatToggle');
+  const badge = document.getElementById('chatBadge');
+
+  if (chatOpen) {
+    panel.classList.add('open');
+    btn.classList.add('open');
+    btn.querySelector('.chat-badge') && (btn.querySelector('.chat-badge').style.display = 'none');
+    badge.style.display = 'none';
+    if (!document.getElementById('chatMessages').children.length) initChat();
+    setTimeout(() => document.getElementById('chatInput').focus(), 250);
+  } else {
+    panel.classList.remove('open');
+    btn.classList.remove('open');
+  }
+}
+
+function initChat() {
+  updateChatStatus();
+  const aiNote = OPENAI_API_KEY ? ' AI 답변 모드로 뉴스·트렌드 질문도 가능합니다! 🎉' : ' <span style="color:#F59E0B">⚙️ 버튼으로 API 키를 설정하면 뉴스·트렌드 질문도 답해드려요!</span>';
+  botSay(`안녕하세요! 저는 <strong>AI/AX 행사 도우미</strong>입니다. 🤖<br><br>2026년 하반기 AI·AX 박람회·세미나 정보를 질문해 주세요. 행사 날짜, 장소, 추천, 키워드별 검색 등을 도와드립니다!${aiNote}`, () => {
+    showQR(QUICK_DEFAULT);
+  });
+}
+
+function botSay(html, callback) {
+  const msgs = document.getElementById('chatMessages');
+
+  const typingRow = document.createElement('div');
+  typingRow.className = 'chat-msg-row';
+  typingRow.id = 'typingRow';
+  typingRow.innerHTML = `<div class="chat-avatar">🤖</div><div class="chat-typing"><span></span><span></span><span></span></div>`;
+  msgs.appendChild(typingRow);
+  msgs.scrollTop = msgs.scrollHeight;
+
+  const delay = 500 + Math.min(html.replace(/<[^>]+>/g,'').length * 7, 1000);
+  setTimeout(() => {
+    typingRow.remove();
+    const row = document.createElement('div');
+    row.className = 'chat-msg-row';
+    row.innerHTML = `<div class="chat-avatar">🤖</div><div class="chat-msg bot">${html}</div>`;
+    msgs.appendChild(row);
+    msgs.scrollTop = msgs.scrollHeight;
+    if (callback) callback();
+  }, delay);
+}
+
+function userSay(text) {
+  const msgs = document.getElementById('chatMessages');
+  const row = document.createElement('div');
+  row.className = 'chat-msg-row user';
+  row.innerHTML = `<div class="chat-msg user">${escHtml(text)}</div>`;
+  msgs.appendChild(row);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function showQR(items) {
+  const qr = document.getElementById('quickReplies');
+  qr.innerHTML = items.map(t =>
+    `<button class="chat-qr" onclick="handleQR(${JSON.stringify(t)})">${t}</button>`
+  ).join('');
+}
+
+function handleQR(text) {
+  document.getElementById('quickReplies').innerHTML = '';
+  processInput(text);
+}
+
+function sendUserMessage() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  document.getElementById('quickReplies').innerHTML = '';
+  processInput(text);
+}
+
+function eventCard(ev) {
+  const st = getEventStatus(ev);
+  const dTag = st.type === 'upcoming'
+    ? `<span style="color:#4F46E5;font-weight:700">${st.label}</span>`
+    : st.type === 'ongoing'
+      ? `<span style="color:#059669;font-weight:700">진행 중</span>`
+      : `<span style="color:#94A3B8">종료</span>`;
+  return `<div class="chat-event-card" onclick="openModal(${ev.id});if(chatOpen)toggleChat()">
+    <div class="chat-event-card-name">${ev.nameShort}</div>
+    <div class="chat-event-card-meta">📅 ${ev.start.slice(5).replace('-','/')}${ev.start!==ev.end?' ~ '+ev.end.slice(5).replace('-','/'):''}  ·  📍 ${ev.location.split(' ')[0]}  ·  ${dTag}</div>
+  </div>`;
+}
+
+function processInput(text) {
+  userSay(text);
+  const t = text.toLowerCase();
+
+  /* 전체 목록 */
+  if (/목록|전체|모든|다 알려|리스트|몇 개|몇개|어떤 행사/.test(t)) {
+    const sorted = [...EVENTS].sort((a,b) => parseDate(a.start)-parseDate(b.start));
+    botSay(`총 <strong>${EVENTS.length}개</strong> 행사가 등록되어 있습니다.<br>클릭하면 상세 정보를 볼 수 있어요!<br>${sorted.map(eventCard).join('')}`, () => showQR(['🌟 추천 행사','🔜 가장 빠른 행사','🎯 키워드별 추천']));
+    return;
+  }
+
+  /* 가장 빠른 */
+  if (/빠른|임박|곧|다음|가까운/.test(t)) {
+    const upcoming = [...EVENTS].filter(e=>getDaysUntil(e.start)>0).sort((a,b)=>getDaysUntil(a.start)-getDaysUntil(b.start));
+    if (!upcoming.length) { botSay('현재 예정된 행사가 없습니다.', ()=>showQR(QUICK_DEFAULT)); return; }
+    const ev = upcoming[0];
+    const nxt = upcoming[1];
+    botSay(`가장 빠른 행사는 <strong style="color:#4F46E5">${ev.nameShort}</strong>입니다!<br>${eventCard(ev)}${nxt?`<br>그 다음은 <strong>${nxt.nameShort}</strong> (D-${getDaysUntil(nxt.start)})입니다.`:''}`, ()=>showQR(['📋 전체 목록','🌟 추천 행사','🎯 키워드별 추천']));
+    return;
+  }
+
+  /* 추천 */
+  if (/추천|좋은|중요|필수|핵심|best/.test(t)) {
+    const top = [...EVENTS].sort((a,b)=>b.newsCount-a.newsCount).slice(0,3);
+    const medals = ['🥇','🥈','🥉'];
+    const items = top.map((ev,i)=>`<div class="chat-event-card" onclick="openModal(${ev.id});if(chatOpen)toggleChat()">
+      <div class="chat-event-card-name">${medals[i]} ${ev.nameShort}</div>
+      <div class="chat-event-card-meta">📰 뉴스 ${ev.newsCount}+  ·  📅 ${ev.start.slice(0,7)}  ·  📍 ${ev.location.split(' ')[0]}</div>
+    </div>`).join('');
+    botSay(`뉴스 노출 기준 <strong>Top 3 추천 행사</strong>입니다!<br>${items}<br>특히 <strong style="color:#4F46E5">ICML 2026</strong>은 세계 3대 AI 학회로 서울 개최는 역대 최초입니다!`, ()=>showQR(['📋 전체 목록','🔜 가장 빠른 행사','🎯 키워드별 추천','📅 월별 행사 보기']));
+    return;
+  }
+
+  /* 키워드 선택 안내 */
+  if (/키워드|분야|주제|관심/.test(t)) {
+    botSay('어떤 키워드에 관심 있으신가요?', ()=>showQR(['🤖 AI에이전트','✨ 생성형AI','🧠 LLM','🔄 디지털전환','📊 머신러닝','⚙️ 자동화','🦾 피지컬AI','🏢 엔터프라이즈AI','🏭 스마트제조','⚖️ AI거버넌스']));
+    return;
+  }
+
+  /* 월별 행사 안내 */
+  if (/월별|달별/.test(t)) {
+    botSay('몇 월 행사가 궁금하세요?', ()=>showQR(['📅 7월 행사','📅 8월 행사','📅 9월 행사','📅 10월 행사','📅 11월 행사','📅 12월 행사']));
+    return;
+  }
+
+  /* 월 번호 */
+  const mMatch = t.match(/(\d{1,2})월/);
+  if (mMatch) {
+    const m = parseInt(mMatch[1]);
+    const evs = EVENTS.filter(e => {
+      const sm = parseDate(e.start).getMonth()+1, em = parseDate(e.end).getMonth()+1;
+      return sm === m || em === m || (sm < m && em > m);
+    });
+    if (!evs.length) { botSay(`<strong>${m}월</strong>에 등록된 행사가 없습니다. 다른 달을 알아볼까요?`, ()=>showQR(['📅 7월 행사','📅 8월 행사','📅 9월 행사','📅 10월 행사','📅 11월 행사','📅 12월 행사'])); return; }
+    botSay(`<strong>${m}월</strong> 행사 <strong>${evs.length}개</strong>입니다!<br>${evs.map(eventCard).join('')}`, ()=>showQR(['📋 전체 목록','🌟 추천 행사']));
+    return;
+  }
+
+  /* 키워드 매칭 */
+  const KW = {
+    'ai에이전트':['AI에이전트'], '에이전트':['AI에이전트'], 'agent':['AI에이전트'],
+    '생성형':['생성형AI'], '생성형ai':['생성형AI'],
+    'llm':['LLM'], '대규모 언어':['LLM'],
+    '디지털전환':['디지털전환'], '디지털 전환':['디지털전환'], 'dx':['디지털전환'],
+    '머신러닝':['머신러닝'], 'machine learning':['머신러닝'],
+    '자동화':['자동화'], 'automation':['자동화'],
+    '피지컬':['피지컬AI'], '로봇':['피지컬AI'],
+    '엔터프라이즈':['엔터프라이즈AI'], '기업용':['엔터프라이즈AI'],
+    '스마트제조':['스마트제조'], '제조':['스마트제조'], '스마트 제조':['스마트제조'],
+    '거버넌스':['AI거버넌스'], '규제':['AI거버넌스'], '정책':['AI거버넌스'],
+  };
+  let kw = null;
+  for (const [k,v] of Object.entries(KW)) { if (t.includes(k)) { kw=v[0]; break; } }
+  if (kw) {
+    const evs = EVENTS.filter(e=>e.keywords.includes(kw));
+    if (!evs.length) { botSay(`<strong>${kw}</strong> 관련 행사를 찾지 못했습니다.`, ()=>showQR(QUICK_DEFAULT)); return; }
+    botSay(`<strong>${kw}</strong> 키워드 관련 행사 <strong>${evs.length}개</strong>입니다!<br>${evs.map(eventCard).join('')}`, ()=>showQR(['📋 전체 목록','🌟 추천 행사','🎯 키워드별 추천']));
+    return;
+  }
+
+  /* 장소 */
+  if (/coex|코엑스/.test(t)) {
+    const evs = EVENTS.filter(e=>e.location.toLowerCase().includes('coex'));
+    botSay(`<strong>COEX</strong> 개최 행사 <strong>${evs.length}개</strong>입니다!<br>${evs.map(eventCard).join('')}`, ()=>showQR(['📋 전체 목록','🌟 추천 행사']));
+    return;
+  }
+  if (/킨텍스/.test(t)) {
+    const evs = EVENTS.filter(e=>e.location.includes('킨텍스'));
+    botSay(`<strong>킨텍스</strong> 개최 행사입니다!<br>${evs.map(eventCard).join('')}`, ()=>showQR(['📋 전체 목록']));
+    return;
+  }
+  if (/수원/.test(t)) {
+    const evs = EVENTS.filter(e=>e.location.includes('수원'));
+    botSay(`<strong>수원</strong> 개최 행사입니다!<br>${evs.map(eventCard).join('')}`, ()=>showQR(['📋 전체 목록']));
+    return;
+  }
+
+  /* D-day */
+  if (/d-|디데이|남은|남았|기간|카운트/.test(t)) {
+    const sorted = [...EVENTS].filter(e=>getDaysUntil(e.start)>0).sort((a,b)=>getDaysUntil(a.start)-getDaysUntil(b.start));
+    botSay(`예정 행사 D-Day 현황입니다!<br>${sorted.map(eventCard).join('')}`, ()=>showQR(['📋 전체 목록','🔜 가장 빠른 행사']));
+    return;
+  }
+
+  /* 알림 */
+  if (/알림|notification|remind/.test(t)) {
+    botSay('행사 클릭 → 모달 하단 <strong>🔔 알림 설정</strong> 버튼을 누르면 됩니다!<br>시작일 <strong>1주일 전</strong>에 화면 상단 배너로 자동 알림이 표시돼요.', ()=>showQR(['📋 전체 목록','🌟 추천 행사']));
+    return;
+  }
+
+  /* 참가/신청 */
+  if (/등록|신청|참가|참여|apply/.test(t)) {
+    botSay('행사 클릭 → 모달 내 <strong>🔗 공식 홈페이지 방문</strong> 버튼을 누르면 공식 등록 페이지로 이동합니다!', ()=>showQR(['📋 전체 목록','🌟 추천 행사']));
+    return;
+  }
+
+  /* AI 트렌드 (B-4 NEW) — OpenAI 동적 답변 */
+  if (/트렌드|트랜드|동향|시장|최신 ai|ai 트렌드|리포트|trend|분석 결과/.test(t)) {
+    callOpenAI(text);
+    return;
+  }
+
+  /* 참가비 (B-4 NEW) */
+  if (/참가비|비용|가격|무료|유료|얼마|cost|fee|price/.test(t)) {
+    const faqRows = EVENTS.map(ev =>
+      `<div style="padding:5px 0;border-bottom:1px solid #E2E8F0;font-size:12px">` +
+      `<span style="font-weight:700;color:var(--primary)">${ev.nameShort}</span> — ` +
+      `${ev.faq ? ev.faq.cost : '정보 준비 중'}` +
+      `</div>`).join('');
+    botSay(`💰 <strong>행사별 참가비 안내</strong><br>${faqRows}<br><small>* 사전등록 시 할인 적용될 수 있으니 공식 사이트를 확인하세요!</small>`,
+      () => showQR(['📋 전체 목록', '🔗 신청 방법', '🌐 온라인 참석 여부']));
+    return;
+  }
+
+  /* 온라인 참석 (B-4 NEW) */
+  if (/온라인|비대면|원격|재택|스트리밍|화상|virtual|remote/.test(t)) {
+    const onlineEvs = EVENTS.filter(e => e.faq && e.faq.onlineAvailable);
+    const offlineEvs = EVENTS.filter(e => e.faq && !e.faq.onlineAvailable);
+    botSay(`🌐 <strong>온라인 참석 가능 행사 (${onlineEvs.length}개)</strong><br>` +
+      onlineEvs.map(ev => `✅ <strong>${ev.nameShort}</strong> — ${ev.faq.onlineNote}`).join('<br>') +
+      `<br><br>🏢 <strong>현장 전용 행사 (${offlineEvs.length}개)</strong><br>` +
+      offlineEvs.map(ev => `❌ <strong>${ev.nameShort}</strong>`).join('  ·  '),
+      () => showQR(['📋 전체 목록', '💰 참가비 안내', '🎤 주요 연사']));
+    return;
+  }
+
+  /* 연사 정보 (B-4 NEW) */
+  if (/연사|발표자|강연|speaker|keynote|키노트|누가 나와/.test(t)) {
+    const rows = EVENTS.map(ev =>
+      `<div style="margin:5px 0;font-size:12px">` +
+      `<span style="font-weight:700;color:var(--primary)">${ev.nameShort}</span><br>` +
+      `🎤 ${ev.faq ? ev.faq.speakers.join(', ') : 'TBA'}</div>`).join('');
+    botSay(`🎤 <strong>행사별 주요 연사</strong><br>${rows}<br>` +
+      `<small>* 확정 연사는 각 공식 사이트에서 지속 업데이트됩니다!</small>`,
+      () => showQR(['📋 전체 목록', '🌟 추천 행사', '🌐 온라인 참석 여부']));
+    return;
+  }
+
+  /* AI 트렌드 관련 행사 버튼 응답 (B-4) */
+  if (/관련 행사/.test(t)) {
+    const trendEvs = EVENTS.filter(e => e.keywords.some(k => ['AI에이전트','생성형AI','LLM','피지컬AI','AI거버넌스'].includes(k)));
+    botSay(`📅 <strong>AI 트렌드 관련 행사 ${trendEvs.length}개</strong><br>${trendEvs.map(eventCard).join('')}`,
+      () => showQR(['📋 전체 목록', '📈 AI 트렌드']));
+    return;
+  }
+
+  /* 카테고리별 (B-4 NEW) */
+  if (/카테고리|종류|유형/.test(t)) {
+    const catNames = ['🎓 글로벌 학술 컨퍼런스', '💼 AI 비즈니스 엑스포', '🏭 산업·제조 AX', '☁️ 클라우드·인프라', '🏛️ 공공·정책'];
+    botSay('어떤 종류의 행사를 찾으세요?', () => showQR(catNames));
+    return;
+  }
+  if (/글로벌|학술|학회/.test(t)) {
+    const evs = EVENTS.filter(e => e.cat === 0);
+    if (!evs.length) { botSay('글로벌 학술 컨퍼런스 행사를 찾지 못했습니다.', () => showQR(QUICK_DEFAULT)); return; }
+    botSay(`🎓 <strong>글로벌 학술 컨퍼런스 ${evs.length}개</strong><br>${evs.map(eventCard).join('')}`, () => showQR(['📋 전체 목록', '🌟 추천 행사']));
+    return;
+  }
+  if (/비즈니스 엑스포|ai 엑스포|엑스포/.test(t)) {
+    const evs = EVENTS.filter(e => e.cat === 1);
+    botSay(`💼 <strong>AI 비즈니스 엑스포 ${evs.length}개</strong><br>${evs.map(eventCard).join('')}`, () => showQR(['📋 전체 목록', '🌟 추천 행사']));
+    return;
+  }
+  if (/산업 ax|산업·제조/.test(t)) {
+    const evs = EVENTS.filter(e => e.cat === 2);
+    botSay(`🏭 <strong>산업·제조 AX ${evs.length}개</strong><br>${evs.map(eventCard).join('')}`, () => showQR(['📋 전체 목록', '🌟 추천 행사']));
+    return;
+  }
+
+  /* 행사 비교 (B-4 NEW) */
+  if (/비교|vs|versus|차이|어느 게|어떤 게/.test(t)) {
+    const ALIAS_COMPARE = {
+      'aid':1,'에이아이디':1,'자동차':1,'모빌리티':1,
+      'icml':2,'머신러닝 학회':2,
+      'ai summit':3,'서밋':3,'aisummit':3,
+      'ai festa':4,'festa':4,'페스타':4,
+      '산업ai':5,'industrialai':5,
+      'aiot':6,'iot':6,'아이오티':6,
+      '소프트웨이브':7,'softwave':7,
+    };
+    const found = [];
+    for (const [k,v] of Object.entries(ALIAS_COMPARE)) {
+      if (t.includes(k) && !found.includes(v)) found.push(v);
+    }
+    if (found.length >= 2) {
+      const [e1, e2] = found.slice(0,2).map(id => EVENTS.find(e => e.id === id));
+      const catLabel = ['글로벌 학술','AI 비즈니스','산업·제조 AX','클라우드·인프라','공공·정책'];
+      botSay(`🔀 <strong>${e1.nameShort} vs ${e2.nameShort}</strong> 비교<br>` +
+        `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;font-size:11px">` +
+        `<div style="background:#EEF2FF;border-radius:10px;padding:8px"><strong style="color:var(--primary)">${e1.nameShort}</strong><br>📅 ${e1.start.slice(0,7)}<br>📍 ${e1.location.split(' ')[0]}<br>🏷 ${catLabel[e1.cat]}<br>📰 뉴스 ${e1.newsCount}+</div>` +
+        `<div style="background:#F0FDF4;border-radius:10px;padding:8px"><strong style="color:#059669">${e2.nameShort}</strong><br>📅 ${e2.start.slice(0,7)}<br>📍 ${e2.location.split(' ')[0]}<br>🏷 ${catLabel[e2.cat]}<br>📰 뉴스 ${e2.newsCount}+</div>` +
+        `</div>`,
+        () => showQR(['📋 전체 목록', '🌟 추천 행사']));
+    } else {
+      botSay('어떤 두 행사를 비교할까요? 예: <strong>ICML vs AI Summit</strong> 처럼 입력해보세요!',
+        () => showQR(['📋 전체 목록', '🌟 추천 행사']));
+    }
+    return;
+  }
+
+  /* 특정 행사명 */
+  const ALIAS = {
+    'aid':1,'에이아이디':1,'자동차':1,'모빌리티':1,'automotive':1,
+    'icml':2,'머신러닝 학회':2,'국제 학회':2,
+    'ai summit':3,'서밋':3,'aisummit':3,
+    'ai festa':4,'festa':4,'페스타':4,'aifesta':4,
+    '산업ai':5,'산업 ai':5,'industrialai':5,
+    'aiot':6,'iot':6,'아이오티':6,
+    '소프트웨이브':7,'softwave':7,
+  };
+  let aid = null;
+  for (const [k,v] of Object.entries(ALIAS)) { if (t.includes(k)) { aid=v; break; } }
+  if (aid) {
+    const ev = EVENTS.find(e=>e.id===aid);
+    if (ev) {
+      botSay(`<strong>${ev.name}</strong> 정보입니다!<br>${eventCard(ev)}<br>${ev.description.slice(0,90)}...`, ()=>showQR(['📋 전체 목록','🌟 추천 행사','🔜 가장 빠른 행사']));
+      return;
+    }
+  }
+
+  /* 인사 */
+  if (/안녕|하이|헬로|반가|처음|hello/.test(t)) {
+    botSay('안녕하세요! 😊 AI/AX 행사 도우미입니다. 아래 버튼을 눌러 시작해 보세요!', ()=>showQR(QUICK_DEFAULT));
+    return;
+  }
+
+  /* 감사 */
+  if (/감사|고마워|thanks|수고/.test(t)) {
+    botSay('천만에요! 😊 AI/AX 역량 강화에 도움이 되길 바랍니다. 다른 궁금한 점이 있으면 언제든 질문해 주세요!', ()=>showQR(QUICK_DEFAULT));
+    return;
+  }
+
+  /* fallback → OpenAI 동적 답변 */
+  callOpenAI(text);
+}
+
+// =============================================
+// STATS
+// =============================================
+function updateStats() {
+  document.getElementById('statTotal').textContent    = EVENTS.length;
+  // 예정 + 진행 중 (종료만 제외)
+  document.getElementById('statUpcoming').textContent = EVENTS.filter(e => getEventStatus(e).type !== 'ended').length;
+}
+
+// =============================================
+// RENDER ALL
+// =============================================
+function renderAll() {
+  updateStats();
+  if (viewMode === 'list') renderListView(); else renderCalendars();
+  renderFeatured();
+  updateReminderList();
+  updateUpcomingBanner();
+  updateNavBar();
+}
+
+// 초기 월 탭: 오늘 날짜 기준 자동 선택 (7~12월 범위로 클램프)
+(function() {
+  const now = new Date();
+  const off = (now.getFullYear() - BASE_YEAR) * 12 + now.getMonth() - BASE_MONTH;
+  currentMonthOffset = Math.min(Math.max(off, 0), MAX_MONTH_OFFSET);
+})();
+
+renderAll();
+
+// 헤더 날짜 배지 동적화
+(function() {
+  const d = new Date();
+  const yy = d.getFullYear();
+  const mm = String(d.getMonth()+1).padStart(2,'0');
+  const dd = String(d.getDate()).padStart(2,'0');
+  const el = document.getElementById('headerDate');
+  if (el) el.textContent = `📅 ${yy}.${mm}.${dd}`;
+})();
+
+// =============================================
+// AI 트렌드 분석 토글
+// =============================================
+let trendOpen = false;
+function toggleTrendSection() {
+  trendOpen = !trendOpen;
+  document.getElementById('trendBody').style.display = trendOpen ? 'block' : 'none';
+  document.getElementById('trendToggleBtn').textContent = trendOpen ? '▲ 접기' : '▼ 펼치기';
+}
+
+// =============================================
+// PARTICLE BACKGROUND
+// =============================================
+(function () {
+  const canvas = document.getElementById('bgCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, pts = [];
+  const COUNT = 38, LINK_DIST = 130;
+
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+
+  function Pt() {
+    this.x = Math.random() * W; this.y = Math.random() * H;
+    this.r = Math.random() * 1.4 + 0.4;
+    this.vx = (Math.random() - 0.5) * 0.28; this.vy = (Math.random() - 0.5) * 0.28;
+    this.a = Math.random() * 0.35 + 0.08;
+    this.c = Math.random() > 0.55 ? '79,70,229' : '6,182,212';
+  }
+  Pt.prototype.tick = function () {
+    this.x += this.vx; this.y += this.vy;
+    if (this.x < 0) this.x = W; if (this.x > W) this.x = 0;
+    if (this.y < 0) this.y = H; if (this.y > H) this.y = 0;
+  };
+
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    for (let i = 0; i < pts.length; i++) {
+      pts[i].tick();
+      ctx.beginPath();
+      ctx.arc(pts[i].x, pts[i].y, pts[i].r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${pts[i].c},${pts[i].a})`;
+      ctx.fill();
+      for (let j = i + 1; j < pts.length; j++) {
+        const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+        const d = Math.sqrt(dx * dx + dy * dy);
+        if (d < LINK_DIST) {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(79,70,229,${0.07 * (1 - d / LINK_DIST)})`;
+          ctx.lineWidth = 0.6;
+          ctx.moveTo(pts[i].x, pts[i].y);
+          ctx.lineTo(pts[j].x, pts[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  pts = Array.from({ length: COUNT }, () => new Pt());
+  frame();
+})();
+</script>
+</body>
+</html>
