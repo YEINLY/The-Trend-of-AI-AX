@@ -2006,11 +2006,11 @@
 
         <div class="reg-row">
           <div class="reg-field">
-            <div class="reg-label">행사명 <span class="req">*</span></div>
+            <div class="reg-label">행사명 <span class="opt">(선택)</span></div>
             <input type="text" class="reg-input" id="rName" placeholder="예: AI Innovation Summit 2026">
           </div>
           <div class="reg-field">
-            <div class="reg-label">짧은 이름 <span class="req">*</span> <span class="opt">(캘린더용, 12자 이내)</span></div>
+            <div class="reg-label">짧은 이름 <span class="opt">(선택 · 캘린더용, 12자 이내)</span></div>
             <input type="text" class="reg-input" id="rNameShort" placeholder="예: AI Innovation" maxlength="15">
           </div>
         </div>
@@ -2046,18 +2046,18 @@
         </div>
 
         <div class="reg-field">
-          <div class="reg-label">공식 URL <span class="req">*</span></div>
+          <div class="reg-label">공식 URL <span class="opt">(선택)</span></div>
           <input type="url" class="reg-input" id="rUrl" placeholder="https://...">
         </div>
 
         <div class="reg-field">
-          <div class="reg-label">행사 설명 <span class="req">*</span> <span class="opt">(50자 이상)</span></div>
+          <div class="reg-label">행사 설명 <span class="opt">(선택)</span></div>
           <textarea class="reg-textarea" id="rDesc" placeholder="행사의 주요 내용, 주제, 특징을 설명해주세요..."></textarea>
           <div class="reg-hint" id="descCount">0자</div>
         </div>
 
         <div class="reg-field">
-          <div class="reg-label">주요 세션 <span class="req">*</span> <span class="opt">(최소 1개)</span></div>
+          <div class="reg-label">주요 세션 <span class="opt">(선택)</span></div>
           <div class="session-list" id="sessionList">
             <div class="session-item">
               <input type="text" placeholder="세션명을 입력하세요">
@@ -2068,7 +2068,7 @@
         </div>
 
         <div class="reg-field">
-          <div class="reg-label">AI/AX 키워드 <span class="req">*</span> <span class="opt">(1개 이상)</span></div>
+          <div class="reg-label">AI/AX 키워드 <span class="opt">(선택)</span></div>
           <div class="kw-grid" id="kwGrid"></div>
         </div>
 
@@ -2167,8 +2167,8 @@
 // =============================================
 const TREND_REPORTS = [
   'AI_트렌드_리포트_2026-06-28.html',
+  'AI_트렌드_리포트_2026-07-07.html',
   // 이후 리포트는 아래에 날짜순으로 추가:
-  // 'AI_트렌드_리포트_2026-07-01.html',
 ];
 function getLatestReport() {
   return TREND_REPORTS[TREND_REPORTS.length - 1];
@@ -3157,16 +3157,11 @@ function requestValidation() {
 function submitRegistrationDirect() {
   const data = getRegFormData();
   const missing = [];
-  if (!data.name)          missing.push('행사명');
-  if (!data.nameShort)     missing.push('짧은 이름');
-  if (!data.start)         missing.push('시작일');
-  if (!data.end)           missing.push('종료일');
-  if (!data.location)      missing.push('장소');
-  if (data.cat === '')     missing.push('카테고리');
-  if (!data.url)           missing.push('공식 URL');
-  if (!data.description)   missing.push('행사 설명');
-  if (!data.sessions.length) missing.push('주요 세션');
-  if (!data.keywords.length) missing.push('AI/AX 키워드');
+  if (!data.start)     missing.push('시작일');
+  if (!data.end)       missing.push('종료일');
+  if (!data.location)  missing.push('장소');
+  if (data.cat === '') missing.push('카테고리');
+  if (data.end && data.start && data.end < data.start) missing.push('종료일이 시작일보다 이릅니다');
   if (missing.length > 0) {
     alert('다음 필수 항목을 입력해 주세요:\n' + missing.join(', '));
     return;
@@ -3182,26 +3177,31 @@ function confirmRegistration(data) {
   }
   const dateRange = data.start === data.end ? data.start : `${data.start} ~ ${data.end}`;
 
+  // 선택 항목 기본값 처리
+  const resolvedName = data.name || `신규 행사 (${data.start})`;
+  const resolvedNameShort = data.nameShort || resolvedName.substring(0, 12);
+
   if (editEventId !== null) {
     const idx = EVENTS.findIndex(e => e.id === editEventId);
     if (idx !== -1) {
       EVENTS[idx] = {
         ...EVENTS[idx],
-        name:        data.name,
-        nameShort:   data.nameShort,
+        name:        resolvedName,
+        nameShort:   resolvedNameShort,
         start:       data.start,
         end:         data.end,
         location:    data.location,
-        url:         data.url,
-        description: data.description,
+        url:         data.url || '',
+        description: data.description || '',
         sessions:    data.sessions,
         keywords:    data.keywords,
         cat:         parseInt(data.cat),
         newsCount:   data.newsCount || 50,
+        userAdded:   true,
       };
     }
     document.getElementById('regSuccessMsg').innerHTML =
-      `<strong style="color:var(--primary)">${data.name}</strong>이(가) 성공적으로 업데이트됐습니다!<br>
+      `<strong style="color:var(--primary)">${resolvedName}</strong>이(가) 성공적으로 업데이트됐습니다!<br>
       📅 ${dateRange} &nbsp;·&nbsp; 📍 ${data.location}<br><br>
       대시보드에서 변경 사항을 바로 확인할 수 있습니다.`;
     document.querySelector('.reg-success-title').textContent = '행사 수정 완료!';
@@ -3210,13 +3210,13 @@ function confirmRegistration(data) {
     const newId = Math.max(...EVENTS.map(e => e.id)) + 1;
     EVENTS.push({
       id:          newId,
-      name:        data.name,
-      nameShort:   data.nameShort,
+      name:        resolvedName,
+      nameShort:   resolvedNameShort,
       start:       data.start,
       end:         data.end,
       location:    data.location,
-      url:         data.url,
-      description: data.description,
+      url:         data.url || '',
+      description: data.description || '',
       sessions:    data.sessions,
       keywords:    data.keywords,
       cat:         parseInt(data.cat),
@@ -3224,14 +3224,16 @@ function confirmRegistration(data) {
       featured:    false,
       promoContent: '',
       highlights:  [],
+      userAdded:   true,
     });
     document.getElementById('regSuccessMsg').innerHTML =
-      `<strong style="color:var(--primary)">${data.name}</strong>이(가) 성공적으로 등록됐습니다!<br>
+      `<strong style="color:var(--primary)">${resolvedName}</strong>이(가) 성공적으로 등록됐습니다!<br>
       📅 ${dateRange} &nbsp;·&nbsp; 📍 ${data.location}<br><br>
       대시보드 캘린더·목록에서 바로 확인할 수 있습니다.`;
     document.querySelector('.reg-success-title').textContent = '행사 등록 완료!';
   }
 
+  saveUserEvents();
   renderAll();
   setRegStep(3);
 }
@@ -3260,6 +3262,7 @@ function deleteEvent(id) {
 function confirmDeleteEvent(id) {
   const idx = EVENTS.findIndex(e => e.id === id);
   if (idx !== -1) EVENTS.splice(idx, 1);
+  saveUserEvents();
   renderAll();
   closeModal();
 }
@@ -3810,6 +3813,33 @@ function renderAll() {
   const off = (now.getFullYear() - BASE_YEAR) * 12 + now.getMonth() - BASE_MONTH;
   currentMonthOffset = Math.min(Math.max(off, 0), MAX_MONTH_OFFSET);
 })();
+
+// =============================================
+// 사용자 등록 행사 localStorage 영속화
+// =============================================
+function saveUserEvents() {
+  const userEvs = EVENTS.filter(e => e.userAdded);
+  localStorage.setItem('userEvents', JSON.stringify(userEvs));
+}
+
+function loadUserEvents() {
+  try {
+    const stored = JSON.parse(localStorage.getItem('userEvents') || '[]');
+    const existingIds = new Set(EVENTS.map(e => e.id));
+    stored.forEach(ev => {
+      if (!existingIds.has(ev.id)) {
+        EVENTS.push(ev);
+      } else {
+        // 기존 id와 충돌 시 새 id 부여
+        const newId = Math.max(...EVENTS.map(e => e.id)) + 1;
+        ev.id = newId;
+        EVENTS.push(ev);
+      }
+    });
+  } catch(e) {}
+}
+
+loadUserEvents();
 
 renderAll();
 
